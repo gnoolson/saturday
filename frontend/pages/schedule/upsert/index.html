@@ -114,7 +114,7 @@
 
                     <div class="pure-control-group">
                         <s-select-script :errors="errors" field="scriptId" th:label="#{schedule.upsert.message.10}" v-model:value="schedule.scriptId" @changed="scheduleChangedCallback()" :scripts="scripts" :empty-id="emptyId" :selected-project="schedule.projectId"
-                            info="schedule#script"></s-select-script>
+                            info="schedule#script" :load-scripts="loadScripts"></s-select-script>
                     </div>
 
                 </fieldset>

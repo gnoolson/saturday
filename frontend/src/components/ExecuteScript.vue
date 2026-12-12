@@ -4,7 +4,7 @@
             {{ messages.message_1 }}
         </button>
         <button @click="showDialog" class="pure-button l-more-button">
-            ☰
+            ...
         </button>
     </span>
 
@@ -287,8 +287,7 @@ function isHex(str) {
 <style scoped>
 
 .l-more-button {
-    padding: 4px 7px 1px 5px;
-    font-size: 20px;
+    /* padding: 6px; */
 }
 
 </style>

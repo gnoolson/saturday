@@ -121,12 +121,12 @@ public class StdInternalService extends LuaTable implements InternalServiceLuaTa
         @Override
         public LuaValue call(LuaValue callbackLuaValue) {
             LuaFunction callback = LuaArgUtils.getFunctionFromFunctionArgs(callbackLuaValue, 1, "callback");
-            PrintStream printStreamForCallback = createPrintStreamForRow(callback);
+            PrintStream printStream = createPrintStreamForRow(callback);
 
             if (err) {
-                stdInternalService.globals.STDERR = printStreamForCallback;
+                stdInternalService.globals.STDERR = printStream;
             } else {
-                stdInternalService.globals.STDOUT = printStreamForCallback;
+                stdInternalService.globals.STDOUT = printStream;
             }
             return LuaValue.NIL;
         }
@@ -140,12 +140,12 @@ public class StdInternalService extends LuaTable implements InternalServiceLuaTa
         @Override
         public LuaValue call(LuaValue callbackLuaValue) {
             LuaFunction callback = LuaArgUtils.getFunctionFromFunctionArgs(callbackLuaValue, 1, "callback");
-            PrintStream printStreamForCallback = createPrintStreamForByte(callback);
+            PrintStream printStream = createPrintStreamForByte(callback);
 
             if (err) {
-                stdInternalService.globals.STDERR = printStreamForCallback;
+                stdInternalService.globals.STDERR = printStream;
             } else {
-                stdInternalService.globals.STDOUT = printStreamForCallback;
+                stdInternalService.globals.STDOUT = printStream;
             }
             return LuaValue.NIL;
         }

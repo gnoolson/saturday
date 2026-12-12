@@ -19,7 +19,7 @@
 
         <div class="pure-control-group">
             <s-select-script :errors="errors" field="scriptId" th:label="#{dashboard.upsert.message.9}" v-model:value="dashboard.scriptId" @changed="dashboardChangedCallback()" :scripts="scripts" :empty-id="emptyId" :selected-project="dashboard.projectId" info="dashboard#script-handler"
-                :classes="['pure-u-1']"></s-select-script>
+                :classes="['pure-u-1']" :load-scripts="loadScripts"></s-select-script>
         </div>
 
         <div class="pure-control-group">

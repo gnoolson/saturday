@@ -89,3 +89,13 @@ body {
     height: calc(100% - 20px);
     background-color: #fffcf8;
 }
+
+
+.l-col-grow {
+    flex: 1; 
+    min-width: 0; 
+}
+
+.l-col-shrink {
+    flex: 0 0 auto; 
+}

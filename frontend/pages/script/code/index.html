@@ -46,12 +46,12 @@
                 <div class="l-panel l-bottom-panel" id="bottomPanel">
                     <div class="l-output">
                         <div class="pure-g row">
-                            <div class="pure-u-3-4 s-pointer">
+                            <div class="l-col-grow s-pointer">
                                 <div @click="toggleOutputMessage">
                                     Output
                                 </div>
                             </div>
-                            <div class="pure-u-1-4 s-align-right">
+                            <div class="l-col-shrink">
                                 <span v-if="output.autoHiding" class="s-pointer s-underline" @click="setOutputAutoHiding(false)" th:text="#{script.code.message.9}">auto hiding: on</span>
                                 <span v-if="!output.autoHiding" class="s-pointer s-underline" @click="setOutputAutoHiding(true)" th:text="#{script.code.message.10}">auto hiding: off</span>
                             </div>

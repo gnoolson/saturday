@@ -3,6 +3,7 @@ package gnoolson.saturday.app.mqtt.broker;
 import gnoolson.saturday.broker.application.ClientSessionStorage;
 import io.moquette.interception.AbstractInterceptHandler;
 import io.moquette.interception.messages.InterceptConnectMessage;
+import io.moquette.interception.messages.InterceptConnectionLostMessage;
 import io.moquette.interception.messages.InterceptDisconnectMessage;
 import lombok.RequiredArgsConstructor;
 
@@ -32,6 +33,11 @@ public class SaturdayInterceptor extends AbstractInterceptHandler {
 
     @Override
     public void onSessionLoopError(Throwable throwable) {
+    }
+
+    @Override
+    public void onConnectionLost(InterceptConnectionLostMessage msg) {
+        clientSessionStorage.remove(msg.getClientID());
     }
 
 }

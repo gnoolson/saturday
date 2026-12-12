@@ -4,8 +4,10 @@
 		<span>
 			{{ label }}
 			<a :href="'/doc/' + info" v-if="info" target="_blank"><img src="/public/img/info-circle-svgrepo-com.svg" class="s-svg-icon" /></a>
-			<span class="mr-1"></span>
+			<span class="mr-2"></span>
 			<a :href="'/script/' + value + '/edit'" :class="{ 's-disabled': goToSelectedScriptDisabled }" target="_blank"><img src="/public/img/magnet-svgrepo-com.svg" class="s-svg-icon" /></a>
+			<span class="mr-2"></span>
+			<img src="/public/img/reload-svgrepo-com.svg" class="s-svg-icon s-pointer" title="reload" @click="loadScripts()" />
 		</span>
 	</label>
 
@@ -27,7 +29,7 @@
 import ErrorHelperMixin from "@/mixins/ErrorHelperMixin.js";
 
 export default {
-	props: ["errors", "field", "label", "value", "scripts", "selectedProject", "emptyId", "info", "classes", "disabled"],
+	props: ["errors", "field", "label", "value", "scripts", "selectedProject", "emptyId", "info", "classes", "disabled", "loadScripts"],
 	mixins: [ErrorHelperMixin],
 	methods: {
 		onInput(event) {

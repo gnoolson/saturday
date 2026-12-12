@@ -9,7 +9,6 @@ import gnoolson.saturday.client.port.inbound.ImportClientsUseCase;
 import gnoolson.saturday.common.cache.CachingTime;
 import gnoolson.saturday.common.model.vo.*;
 import gnoolson.saturday.common.transaction.TransactionStarter;
-import gnoolson.saturday.dashboard.model.vo.Html;
 import gnoolson.saturday.dashboard.port.inbound.ImportDashboardsUseCase;
 import gnoolson.saturday.export_import.model.vo.FieldName;
 import gnoolson.saturday.export_import.model.vo.Row;
@@ -22,6 +21,7 @@ import gnoolson.saturday.schedule.port.inbound.ImportSchedulesUseCase;
 import gnoolson.saturday.script.port.inbound.ImportScriptsUseCase;
 import gnoolson.saturday.subscription.port.inbound.ImportSubscriptionsUseCase;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -30,6 +30,7 @@ import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+@Log4j2
 @Component
 @RequiredArgsConstructor
 public class ImportTablesGatewayImpl implements ImportTablesGateway {
@@ -64,6 +65,8 @@ public class ImportTablesGatewayImpl implements ImportTablesGateway {
                 setDashboards(predicate, getTables(TableName.DASHBOARDS, tables));
                 setSchedules(predicate, getTables(TableName.SCHEDULES, tables));
             });
+        } catch (Exception e) {
+            log.warn("Exception", e);
         }
     }
 

@@ -18,7 +18,7 @@
 
         <div class="pure-control-group">
             <s-select-event-handler :errors="errors" field="errorEventHandler" th:label="#{script.upsert.message.10}" th:error-message="#{select_event_handler.message.0}" v-model:value="script.errorEventHandler" @changed="scriptChangedCallback()" :scripts="filteredScripts" :empty-id="emptyId"
-                :ready="dataLoaded" :selected-project="script.projectId" info="script#error-handler" :classes="['pure-u-1']"></s-select-event-handler>
+                :ready="dataLoaded" :selected-project="script.projectId" info="script#error-handler" :classes="['pure-u-1']" :load-scripts="loadScripts"></s-select-event-handler>
         </div>
 
         <div class="pure-control-group">

@@ -51,6 +51,14 @@ local outgoingMessage = {
 -- повертає true, якщо ввімкнений клієнт отримав це повідомлення.
 local ok = Client.sendMessage(outgoingMessage)
 
+-- або
+ok = Client.publish(
+    "project/super_topic", -- topic
+    0, -- QoS
+    ByteArray.fromString('{"key":"value"}'), -- payload
+    false -- retained. Можна не вказувати. Значення false за замовчуванням.
+)
+
 ```
 
 ---

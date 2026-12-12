@@ -9,7 +9,7 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class DemoRepositoryGatewayImpl implements DemoRepositoryGateway {
 
-    private final String FILE_NAME = "demo";
+    private final String FILE_NAME = "di";
     private final File configFolder;
 
     /*

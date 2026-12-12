@@ -392,6 +392,15 @@ local outgoingMessage = {
 
 -- returns true if an enabled client received this message.
 local ok = Client.sendMessage(outgoingMessage)
+
+-- or
+ok = Client.publish(
+    "project/super_topic", -- topic
+    0, -- QoS
+    ByteArray.fromString('{"key":"value"}'), -- payload
+    false -- retained. optional. Default value is false.
+)
+
 ```
 
 ---

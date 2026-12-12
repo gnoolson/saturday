@@ -36,12 +36,12 @@
 
         <div class="pure-control-group">
             <s-select-event-handler :errors="errors" field="connectionEventHandler" th:label="#{client.upsert.message.14}" th:error-message="#{select_event_handler.message.0}" v-model:value="client.connectionEventHandler" @changed="clientChangedCallback()" :scripts="scripts" :empty-id="emptyId"
-                :ready="dataLoaded" :selected-project="client.projectId" info="client#connection-handler"></s-select-event-handler>
+                :ready="dataLoaded" :selected-project="client.projectId" info="client#connection-handler" :load-scripts="loadScripts"></s-select-event-handler>
         </div>
 
         <div class="pure-control-group">
             <s-select-event-handler :errors="errors" field="disconnectionEventHandler" th:label="#{client.upsert.message.15}" th:error-message="#{select_event_handler.message.0}" v-model:value="client.disconnectionEventHandler" @changed="clientChangedCallback()" :scripts="scripts"
-                :empty-id="emptyId" :ready="dataLoaded" :selected-project="client.projectId" info="client#disconnection-handler"></s-select-event-handler>
+                :empty-id="emptyId" :ready="dataLoaded" :selected-project="client.projectId" info="client#disconnection-handler" :load-scripts="loadScripts"></s-select-event-handler>
         </div>
 
     </fieldset>

@@ -14,7 +14,9 @@ import lombok.RequiredArgsConstructor;
 import org.luaj.vm2.LuaBoolean;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
+import org.luaj.vm2.Varargs;
 import org.luaj.vm2.lib.OneArgFunction;
+import org.luaj.vm2.lib.VarArgFunction;
 import org.luaj.vm2.lib.ZeroArgFunction;
 
 import java.util.Optional;
@@ -33,6 +35,7 @@ public class ClientInternalService extends LuaTable implements InternalServiceLu
         set("setup", new SetupFunction(this));
         set("getIncomingMessage", new GetIncomingMessageFunction(this));
         set("sendMessage", new SendMessageFunction(this));
+        set("publish", new PublishFunction(this));
     }
 
     @Override
@@ -90,7 +93,30 @@ public class ClientInternalService extends LuaTable implements InternalServiceLu
             }
 
             boolean result = clientInternalService.client.send(new OutgoingMessage(Topic.of(topic), QoS.of(qos), payload, retained));
+            return LuaBoolean.valueOf(result);
+        }
 
+    }
+
+    @RequiredArgsConstructor
+    public static class PublishFunction extends VarArgFunction {
+
+        private final ClientInternalService clientInternalService;
+
+        @Override
+        public Varargs invoke(Varargs args) {
+            String topic = LuaArgUtils.getStringFromFunctionArgs(LuaArgUtils.getLuaValueFromFunctionVarargs(args, 1, "topic"), 1, "topic");
+            int qos = LuaArgUtils.getIntFromFunctionArgs(LuaArgUtils.getLuaValueFromFunctionVarargs(args, 2, "qos"), 2, "qos");
+            ByteArrayLuaTable payloadLuaTable = (ByteArrayLuaTable) LuaArgUtils.getLuaTableFromFunctionArgs(LuaArgUtils.getLuaValueFromFunctionVarargs(args, 3, "payload"), 3, "payload");
+            byte[] payload = payloadLuaTable.getBytes();
+
+            boolean retained = false;
+            LuaValue retainedArg = args.arg(4);
+            if(retainedArg.isboolean()){
+                retained = LuaArgUtils.getBooleanFromFunctionArgs(retainedArg, 4, "retained");
+            }
+
+            boolean result = clientInternalService.client.send(new OutgoingMessage(Topic.of(topic), QoS.of(qos), payload, retained));
             return LuaBoolean.valueOf(result);
         }
 

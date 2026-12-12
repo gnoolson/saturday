@@ -12,12 +12,24 @@
 export default {
     props: ["id"],
     methods: {
-        copyId() {
+        async copyId() {
             try {
-                navigator.clipboard.writeText(this.id);
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(this.id);
+                } else {
+                    const textArea = document.createElement("textarea");
+                    textArea.value = this.id;
+                    textArea.style.position = "fixed";
+                    textArea.style.left = "-9999px";
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    document.execCommand("copy");
+                    textArea.remove();
+                }
                 alert('Id copied to clipboard!');
-            } catch (err) {
-                console.error('Failed to copy: ', err);
+            } catch (e) {
+                console.error(e);
             }
         }
     },

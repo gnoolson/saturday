@@ -50,7 +50,7 @@ public class UpdateSubscriptionUseCaseImpl implements UpdateSubscriptionUseCase 
     private void checkTopic(ClientId clientId, TopicFilter oldTopicFilter, TopicFilter newTopicFilter) {
         if (oldTopicFilter.equals(newTopicFilter)) return;
 
-        if (subscriptionRepositoryGateway.isTopicFilterExist(clientId, oldTopicFilter))
+        if (subscriptionRepositoryGateway.isTopicFilterExist(clientId, newTopicFilter))
             throw new RuntimeException(String.format("TopicFilter \"%s\" already exists for Client \"%s\"", newTopicFilter.getValue(), clientId.getValue().toString())); // +
     }
 

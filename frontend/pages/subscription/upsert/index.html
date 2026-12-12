@@ -56,7 +56,7 @@
 
                     <div class="pure-control-group">
                         <s-select-script :errors="errors" field="scriptId" th:label="#{subscription.upsert.message.9}" v-model:value="subscription.scriptId" @changed="subscriptionChangedCallback()" :scripts="scripts" :empty-id="emptyId" :selected-project="client.projectId" info="subscription#script"
-                            :classes="['pure-u-1']" :disabled="subscription.id != emptyId"></s-select-script>
+                            :classes="['pure-u-1']" :disabled="subscription.id != emptyId" :load-scripts="loadScripts"></s-select-script>
                     </div>
                 </fieldset>
             </form>
