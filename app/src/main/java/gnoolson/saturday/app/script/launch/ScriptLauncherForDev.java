@@ -2,6 +2,7 @@ package gnoolson.saturday.app.script.launch;
 
 import gnoolson.saturday.app.script.ScriptData;
 import gnoolson.saturday.app.script.ScriptDataProvider;
+import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.common.cache.CachingTime;
 import gnoolson.saturday.common.model.vo.ProjectId;
 import gnoolson.saturday.common.model.vo.ScriptId;
@@ -22,17 +23,24 @@ import java.util.Optional;
 @Component
 @Log4j2
 @RequiredArgsConstructor
-public class ScriptLauncherForTest {
+public class ScriptLauncherForDev {
 
     private final ScriptExecutor scriptExecutor;
     private final ScriptRepositoryGateway scriptRepositoryGateway;
+    private final LuaLibProvider luaLibProvider;
 
     /*
      *
      *
      * */
-    public long execute(Collection<Functionality> functionalities, ProjectId projectId, ScriptId scriptId, Code code, Collection<ScriptId> includedScriptIds) {
-        return scriptExecutor.execute(functionalities, scriptId, new ScriptDataProviderImpl(projectId, code, includedScriptIds));
+    public long execute(Collection<Functionality> functionalities,
+                        ProjectId projectId,
+                        ScriptId scriptId,
+                        Code code,
+                        Collection<ScriptId> includedScriptIds) {
+
+        ScriptId tempScriptId = ScriptId.random(); // Need to change real id to random id
+        return scriptExecutor.execute(functionalities, tempScriptId, new ScriptDataProviderImpl(projectId, code, includedScriptIds), luaLibProvider.initLibs(scriptId));
     }
 
     /*

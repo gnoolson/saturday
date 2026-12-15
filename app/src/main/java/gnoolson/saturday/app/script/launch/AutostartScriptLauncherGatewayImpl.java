@@ -2,6 +2,7 @@ package gnoolson.saturday.app.script.launch;
 
 import gnoolson.locker.Locker;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
+import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.common.cache.Cache;
 import gnoolson.saturday.common.locker.LockId;
 import gnoolson.saturday.common.model.vo.ScriptId;
@@ -47,10 +48,12 @@ public class AutostartScriptLauncherGatewayImpl extends CommonScriptLauncher imp
                                               Cache<ScriptId, LogGateway> logCache,
                                               ErrorScriptLauncher errorScriptLauncher,
                                               SendDashboardDataGateway sendDashboardDataGateway,
-                                              OpenDashboardsProviderGateway openDashboardsProviderGateway) {
+                                              OpenDashboardsProviderGateway openDashboardsProviderGateway,
+                                              LuaLibProvider luaLibProvider
+                                              ) {
 
         super(scriptErrorHandler, scriptExecutor, scriptRepositoryGateway, locker, luaLibFunctionalityProvider,
-                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway);
+                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway, luaLibProvider);
 
         this.errorScriptLauncher = errorScriptLauncher;
     }
@@ -85,7 +88,7 @@ public class AutostartScriptLauncherGatewayImpl extends CommonScriptLauncher imp
             args.setup(argsData);
 
             try {
-                scriptExecutor.execute(functionalities, scriptId, scriptDataProvider);
+                scriptExecutor.execute(functionalities, scriptId, scriptDataProvider, luaLibProvider.initLibs(scriptId));
             } catch (Exception ex) {
                 if (log.isDebugEnabled())
                     log.debug("Exception", ex);

@@ -2,6 +2,7 @@ package gnoolson.saturday.app.script.launch;
 
 import gnoolson.locker.Locker;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
+import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.client.model.vo.IncomingMessage;
 import gnoolson.saturday.client.port.outbound.ScriptLauncherGateway;
 import gnoolson.saturday.common.cache.Cache;
@@ -51,10 +52,11 @@ public class ClientScriptLauncherGatewayImpl extends CommonScriptLauncher implem
                                            Cache<ScriptId, LogGateway> logCache,
                                            ErrorScriptLauncher errorScriptLauncher,
                                            SendDashboardDataGateway sendDashboardDataGateway,
-                                           OpenDashboardsProviderGateway openDashboardsProviderGateway) {
+                                           OpenDashboardsProviderGateway openDashboardsProviderGateway,
+                                           LuaLibProvider luaLibProvider) {
 
         super(scriptErrorHandler, scriptExecutor, scriptRepositoryGateway, locker, luaLibFunctionalityProvider,
-                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway);
+                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway, luaLibProvider);
 
         this.errorScriptLauncher = errorScriptLauncher;
     }
@@ -90,7 +92,7 @@ public class ClientScriptLauncherGatewayImpl extends CommonScriptLauncher implem
             args.setup(argsData);
 
             try {
-                scriptExecutor.execute(functionalities, scriptId, scriptDataProvider);
+                scriptExecutor.execute(functionalities, scriptId, scriptDataProvider, luaLibProvider.initLibs(scriptId));
             } catch (Exception ex) {
                 if (log.isDebugEnabled())
                     log.debug("Exception", ex);

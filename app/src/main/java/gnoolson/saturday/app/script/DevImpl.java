@@ -1,6 +1,6 @@
 package gnoolson.saturday.app.script;
 
-import gnoolson.saturday.app.script.launch.ScriptLauncherForTest;
+import gnoolson.saturday.app.script.launch.ScriptLauncherForDev;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
 import gnoolson.saturday.common.model.vo.DashboardId;
 import gnoolson.saturday.common.model.vo.OpenDashboardId;
@@ -34,7 +34,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class DevImpl implements Dev {
 
-    private final ScriptLauncherForTest scriptLauncher;
+    private final ScriptLauncherForDev scriptLauncher;
     private final LuaLibFunctionalityProvider functionalityProvider;
     private final PublishMessageGateway publishMessageGateway;
     private final ClientsInProjectProviderGateway clientsInProjectProviderGateway;
@@ -66,13 +66,11 @@ public class DevImpl implements Dev {
         Code code = requestDto.getCode();
         Collection<ScriptId> includedScripts = requestDto.getIncludedScripts();
 
-        scriptId = ScriptId.random(); // Need to change real id to random id
         long execute = scriptLauncher.execute(functionalities, requestDto.getProjectId(), scriptId, code, includedScripts);
         executionTime = TimeInMs.of(execute);
 
         return new ResponseDto(output, executionTime);
     }
-
 
     /*
      *

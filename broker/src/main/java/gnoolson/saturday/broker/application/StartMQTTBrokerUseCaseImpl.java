@@ -17,7 +17,7 @@ public class StartMQTTBrokerUseCaseImpl implements StartMQTTBrokerUseCase {
      *
      * */
     @Override
-    public void execute(StartMQTTBrokerDto startMQTTBrokerDto) {
+    public synchronized void execute(StartMQTTBrokerDto startMQTTBrokerDto) {
         if (mqttBroker.isWorking())
             throw new IllegalStateException("MQTT broker is already running"); // +
 

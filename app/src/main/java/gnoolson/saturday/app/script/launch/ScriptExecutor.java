@@ -12,10 +12,12 @@ import gnoolson.saturday.lua_script_executor.LuaScriptExecutor;
 import gnoolson.saturday.lua_script_executor.Sandbox;
 import gnoolson.saturday.lua_script_executor.Script;
 import gnoolson.saturday.lua_script_executor.lib.Functionality;
+import gnoolson.saturday.lua_script_executor.lib.LuaLib;
 import lombok.RequiredArgsConstructor;
 
 import java.io.File;
 import java.util.Collection;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -25,14 +27,13 @@ public class ScriptExecutor {
     private final boolean luajFullAccess;
     private final LuaScriptExecutor luaScriptExecutor;
     private final Cache<ScriptId, Sandbox> cache;
-    private final LuaLibProvider luaLibProvider;
 
     /*
      *
      *
      * */
-    public long execute(Collection<Functionality> functionalities, ScriptId scriptId, ScriptDataProvider scriptDataProvider) {
-        Sandbox sandbox = cache.getAndProlongOrCreate(scriptId, new EntityProviderImpl(scriptId, scriptDataProvider));
+    public long execute(Collection<Functionality> functionalities, ScriptId scriptId, ScriptDataProvider scriptDataProvider, List<LuaLib> luaLibs) {
+        Sandbox sandbox = cache.getAndProlongOrCreate(scriptId, new EntityProviderImpl(scriptId, scriptDataProvider, luaLibs));
 
         sandbox.setupFunctionalities(functionalities);
         return luaScriptExecutor.execute(sandbox);
@@ -47,6 +48,7 @@ public class ScriptExecutor {
 
         private final ScriptId scriptId;
         private final ScriptDataProvider scriptDataProvider;
+        private final List<LuaLib> luaLibs;
 
         @Override
         public Entity<Sandbox> create(ScriptId id) {
@@ -66,7 +68,7 @@ public class ScriptExecutor {
                             }).collect(Collectors.toList())
                     ),
                     luajFullAccess,
-                    luaLibProvider.initLibs(id),
+                    luaLibs,
                     luaLib
             );
 

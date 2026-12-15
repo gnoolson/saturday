@@ -18,7 +18,7 @@ public class ShutdownMQTTBrokerUseCaseImpl implements ShutdownMQTTBrokerUseCase 
      *
      * */
     @Override
-    public void execute() {
+    public synchronized void execute() {
         if (!mqttBroker.isWorking())
             throw new IllegalStateException("MQTT broker is already stopped"); // +
 

@@ -79,24 +79,19 @@ public class ScriptBeanConfig {
     }
 
     @Bean
-    public ScriptUpdatedEventListener scriptBean3(@Qualifier("SandboxCache") Cache<ScriptId, Sandbox> sandboxcache,
-                                                  EventBus eventBus,
-                                                  ScriptRepositoryGateway scriptRepositoryGateway,
-                                                  Locker locker) {
+    public ScriptUpdatedEventListener scriptBean3(@Qualifier("SandboxCache") Cache<ScriptId, Sandbox> sandboxcache, EventBus eventBus, ScriptRepositoryGateway scriptRepositoryGateway, Locker locker) {
 
         return new ScriptUpdatedEventListener(eventBus, sandboxcache, scriptRepositoryGateway, locker);
     }
 
     @Bean
-    public AutostartScriptsUseCase scriptBean4(ScriptRepositoryGateway scriptRepositoryGateway,
-                                               AutostartScriptLauncherGateway autostartScriptLauncherGateway) {
+    public AutostartScriptsUseCase scriptBean4(ScriptRepositoryGateway scriptRepositoryGateway, AutostartScriptLauncherGateway autostartScriptLauncherGateway) {
 
         return new AutostartScriptsUseCaseImpl(scriptRepositoryGateway, autostartScriptLauncherGateway);
     }
 
     @Bean
-    public ClientsInProjectProviderGateway scriptBean5(MQTTClientManager mqttClientManager,
-                                                       ClientRepositoryGateway clientRepositoryGateway) {
+    public ClientsInProjectProviderGateway scriptBean5(MQTTClientManager mqttClientManager, ClientRepositoryGateway clientRepositoryGateway) {
 
         return new ClientsProviderGatewayImpl(mqttClientManager, clientRepositoryGateway);
     }
@@ -137,31 +132,21 @@ public class ScriptBeanConfig {
     }
 
     @Bean("SandboxCache")
-    public gnoolson.saturday.common.cache.Cache<ScriptId, Sandbox> scriptBean9(@Value("${gnoolson.saturday.script.sandbox_storage.clean_interval}") int cleanInterval,
-                                                                               TimeProvider timeProvider,
-                                                                               Locker locker) {
+    public gnoolson.saturday.common.cache.Cache<ScriptId, Sandbox> scriptBean9(@Value("${gnoolson.saturday.script.sandbox_storage.clean_interval}") int cleanInterval, TimeProvider timeProvider, Locker locker) {
 
         return new gnoolson.saturday.common.cache.Cache<>(TimeInSec.of(cleanInterval), timeProvider, locker);
     }
 
     @Bean
-    public ScriptExecutor scriptBean10(@Value("${gnoolson.saturday.script.lua.lib}") String luaLibPath,
-                                       @Value("${gnoolson.saturday.script.lua.full_access}") boolean luajFullAccess,
-                                       LuaScriptExecutor luaScriptExecutor,
-                                       @Qualifier("SandboxCache")
-                                       gnoolson.saturday.common.cache.Cache<ScriptId, Sandbox> cache,
-                                       LuaLibProvider luaLibProvider) throws FileNotFoundException {
+    public ScriptExecutor scriptBean10(@Value("${gnoolson.saturday.script.lua.lib}") String luaLibPath, @Value("${gnoolson.saturday.script.lua.full_access}") boolean luajFullAccess, LuaScriptExecutor luaScriptExecutor, @Qualifier("SandboxCache") gnoolson.saturday.common.cache.Cache<ScriptId, Sandbox> cache) throws FileNotFoundException {
 
         File file = ResourceUtils.getFile(luaLibPath);
-        return new ScriptExecutor(file, luajFullAccess, luaScriptExecutor, cache, luaLibProvider);
+        return new ScriptExecutor(file, luajFullAccess, luaScriptExecutor, cache);
     }
 
 
     @Bean
-    public UpdateCodeUseCase scriptBean11(TransactionStarter transactionStarter,
-                                          Locker locker,
-                                          ScriptRepositoryGateway scriptRepositoryGateway,
-                                          EventBus eventBus) {
+    public UpdateCodeUseCase scriptBean11(TransactionStarter transactionStarter, Locker locker, ScriptRepositoryGateway scriptRepositoryGateway, EventBus eventBus) {
 
         return new UpdateCodeUseCaseImpl(transactionStarter, locker, scriptRepositoryGateway, eventBus);
     }
@@ -172,9 +157,7 @@ public class ScriptBeanConfig {
     }
 
     @Bean
-    public ImportScriptsUseCase scriptBean28(ScriptRepositoryGateway scriptRepositoryGateway,
-                                             TransactionStarter transactionStarter,
-                                             EventBus eventBus) {
+    public ImportScriptsUseCase scriptBean28(ScriptRepositoryGateway scriptRepositoryGateway, TransactionStarter transactionStarter, EventBus eventBus) {
 
         return new ImportScriptsUseCaseImpl(scriptRepositoryGateway, transactionStarter, eventBus);
     }
@@ -215,8 +198,7 @@ public class ScriptBeanConfig {
     }
 
     @Bean
-    public GetLogTextUseCase scriptBean29(@Value("${gnoolson.saturday.script.log_storage.path}") String folderPath,
-                                          ScriptLogReaderGateway scriptLogReaderGateway) throws FileNotFoundException {
+    public GetLogTextUseCase scriptBean29(@Value("${gnoolson.saturday.script.log_storage.path}") String folderPath, ScriptLogReaderGateway scriptLogReaderGateway) throws FileNotFoundException {
 
         File folder = ResourceUtils.getFile(folderPath);
         return new GetLogTextUseCaseImpl(folder, scriptLogReaderGateway);
@@ -228,10 +210,7 @@ public class ScriptBeanConfig {
     }
 
     @Bean("LogCache")
-    public gnoolson.saturday.common.cache.Cache<ScriptId, LogGateway> scriptBean18(@Value("${gnoolson.saturday.script.log.cache.storage_time}") int storageTime,
-                                                                                   @Value("${gnoolson.saturday.script.log.cache.clean_interval}") int cleanInterval,
-                                                                                   @Value("${gnoolson.saturday.script.log_storage.path}") String folderPath,
-                                                                                   TimeProvider timeProvider, Locker locker) throws FileNotFoundException {
+    public gnoolson.saturday.common.cache.Cache<ScriptId, LogGateway> scriptBean18(@Value("${gnoolson.saturday.script.log.cache.storage_time}") int storageTime, @Value("${gnoolson.saturday.script.log.cache.clean_interval}") int cleanInterval, @Value("${gnoolson.saturday.script.log_storage.path}") String folderPath, TimeProvider timeProvider, Locker locker) throws FileNotFoundException {
 
         File folder = ResourceUtils.getFile(folderPath);
 
@@ -261,51 +240,31 @@ public class ScriptBeanConfig {
     }
 
     @Bean
-    public ScriptControlUseCase scriptBean19(ScriptRepositoryGateway scriptRepositoryGateway,
-                                             TransactionStarter transactionStarter,
-                                             Locker locker,
-                                             EventBus eventBus, AutostartScriptLauncherGateway autostartScriptLauncherGateway) {
+    public ScriptControlUseCase scriptBean19(ScriptRepositoryGateway scriptRepositoryGateway, TransactionStarter transactionStarter, Locker locker, EventBus eventBus, AutostartScriptLauncherGateway autostartScriptLauncherGateway) {
 
         return new ScriptControlUseCaseImpl(scriptRepositoryGateway, transactionStarter, locker, eventBus, autostartScriptLauncherGateway);
     }
 
     @Bean
-    public DeleteScriptUseCase scriptBean20(ScriptRepositoryGateway scriptRepositoryGateway,
-                                            TransactionStarter transactionStarter,
-                                            LocalEventBus localEventBus,
-                                            Locker locker) {
+    public DeleteScriptUseCase scriptBean20(ScriptRepositoryGateway scriptRepositoryGateway, TransactionStarter transactionStarter, LocalEventBus localEventBus, Locker locker) {
 
         return new DeleteScriptUseCaseImpl(scriptRepositoryGateway, transactionStarter, localEventBus, locker);
     }
 
     @Bean
-    public ClearErrorsAndUnblockUseCase scriptBean21(ScriptRepositoryGateway scriptRepositoryGateway,
-                                                     ScriptErrorRepositoryGateway scriptErrorRepositoryGateway,
-                                                     TransactionStarter transactionStarter) {
+    public ClearErrorsAndUnblockUseCase scriptBean21(ScriptRepositoryGateway scriptRepositoryGateway, ScriptErrorRepositoryGateway scriptErrorRepositoryGateway, TransactionStarter transactionStarter) {
 
         return new ClearErrorsAndUnblockUseCaseImpl(scriptErrorRepositoryGateway, scriptRepositoryGateway, transactionStarter);
     }
 
 
     @Bean
-    public ScriptErrorHandler scriptBean22(TimeProvider timeProvider, TransactionStarter transactionStarter,
-                                           ScriptErrorRepositoryGateway scriptErrorRepositoryGateway,
-                                           @Value("${gnoolson.saturday.script.max_errors}") int maxErrors,
-                                           ScriptRepositoryGateway scriptRepositoryGateway, EventBus eventBus
-    ) {
-        return new ScriptErrorHandlerImpl(
-                timeProvider,
-                transactionStarter,
-                scriptErrorRepositoryGateway,
-                PositiveNumber.of(maxErrors),
-                scriptRepositoryGateway,
-                eventBus
-        );
+    public ScriptErrorHandler scriptBean22(TimeProvider timeProvider, TransactionStarter transactionStarter, ScriptErrorRepositoryGateway scriptErrorRepositoryGateway, @Value("${gnoolson.saturday.script.max_errors}") int maxErrors, ScriptRepositoryGateway scriptRepositoryGateway, EventBus eventBus) {
+        return new ScriptErrorHandlerImpl(timeProvider, transactionStarter, scriptErrorRepositoryGateway, PositiveNumber.of(maxErrors), scriptRepositoryGateway, eventBus);
     }
 
     @Bean
-    public GetAllScriptsUseCase scriptBean23(ScriptRepositoryGateway scriptRepositoryGateway,
-                                             ScriptErrorRepositoryGateway scriptErrorRepositoryGateway) {
+    public GetAllScriptsUseCase scriptBean23(ScriptRepositoryGateway scriptRepositoryGateway, ScriptErrorRepositoryGateway scriptErrorRepositoryGateway) {
 
         return new GetAllScriptsUseCaseImpl(scriptRepositoryGateway, scriptErrorRepositoryGateway);
     }
@@ -316,19 +275,13 @@ public class ScriptBeanConfig {
     }
 
     @Bean
-    public UpdateScriptUseCase scriptBean25(ScriptRepositoryGateway scriptRepositoryGateway,
-                                            Locker locker,
-                                            TransactionStarter transactionStarter,
-                                            EventBus eventBus) {
+    public UpdateScriptUseCase scriptBean25(ScriptRepositoryGateway scriptRepositoryGateway, Locker locker, TransactionStarter transactionStarter, EventBus eventBus) {
 
         return new UpdateScriptUseCaseImpl(scriptRepositoryGateway, transactionStarter, locker, eventBus);
     }
 
     @Bean
-    public CreateScriptUseCase scriptBean26(ScriptRepositoryGateway scriptRepositoryGateway,
-                                            Locker locker,
-                                            TransactionStarter transactionStarter,
-                                            ProjectIdCheckerGateway projectIdCheckerGateway) {
+    public CreateScriptUseCase scriptBean26(ScriptRepositoryGateway scriptRepositoryGateway, Locker locker, TransactionStarter transactionStarter, ProjectIdCheckerGateway projectIdCheckerGateway) {
 
         return new CreateScriptUseCaseImpl(scriptRepositoryGateway, transactionStarter, locker, projectIdCheckerGateway);
     }

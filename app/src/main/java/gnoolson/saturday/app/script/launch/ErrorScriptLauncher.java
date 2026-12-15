@@ -2,6 +2,7 @@ package gnoolson.saturday.app.script.launch;
 
 import gnoolson.locker.Locker;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
+import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.common.cache.Cache;
 import gnoolson.saturday.common.locker.LockId;
 import gnoolson.saturday.common.model.vo.ScriptId;
@@ -37,10 +38,11 @@ public class ErrorScriptLauncher extends CommonScriptLauncher implements ScriptE
                                ClientsInProjectProviderGateway clientsInProjectProviderGateway,
                                Cache<ScriptId, LogGateway> logCache,
                                SendDashboardDataGateway sendDashboardDataGateway,
-                               OpenDashboardsProviderGateway openDashboardsProviderGateway) {
+                               OpenDashboardsProviderGateway openDashboardsProviderGateway,
+                               LuaLibProvider luaLibProvider) {
 
         super(scriptErrorHandler, scriptExecutor, scriptRepositoryGateway, locker, luaLibFunctionalityProvider,
-                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway);
+                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway, luaLibProvider);
     }
 
     @Override
@@ -67,7 +69,7 @@ public class ErrorScriptLauncher extends CommonScriptLauncher implements ScriptE
             args.setup(argsData);
 
             try {
-                scriptExecutor.execute(functionalities, scriptId, scriptDataProvider);
+                scriptExecutor.execute(functionalities, scriptId, scriptDataProvider, luaLibProvider.initLibs(scriptId));
             } catch (Exception ex) {
                 log.warn("Exception", ex);
             }

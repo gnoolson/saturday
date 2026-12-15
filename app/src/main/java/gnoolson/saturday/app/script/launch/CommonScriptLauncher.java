@@ -4,6 +4,7 @@ import gnoolson.locker.Locker;
 import gnoolson.saturday.app.script.ScriptData;
 import gnoolson.saturday.app.script.ScriptDataProvider;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
+import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.common.cache.Cache;
 import gnoolson.saturday.common.model.vo.ScriptId;
 import gnoolson.saturday.internal_lua_libs.client.Client;
@@ -44,6 +45,7 @@ public class CommonScriptLauncher {
     protected final ScriptDataProvider scriptDataProvider = new ScriptDataProviderImpl();
     protected final SendDashboardDataGateway sendDashboardDataGateway;
     protected final OpenDashboardsProviderGateway openDashboardsProviderGateway;
+    protected final LuaLibProvider luaLibProvider;
 
     /*
      *
