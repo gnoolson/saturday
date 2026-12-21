@@ -24,14 +24,14 @@
             <hr class="s-hl">
 
             <div class="pure-g">
-                <div class="pure-u-1-2">
+                <div class="s-col-grow">
 
                     <s-project-filter :projects="projects" :entities="scripts" page="scripts" :ready="projectsAndScriptsLoaded" th:default-value-label="#{project_filter.message.0}" @result="setResultAfterProjectFilter"></s-project-filter>
 
                     <s-name-filter :entities="resultAfterProjectFilter" page="scripts" :ready="projectsAndScriptsLoaded" th:placeholder="#{name_filter.message.0}" @result="setResultAfterNameFilter"></s-name-filter>
 
                 </div>
-                <div class="pure-u-1-2 s-align-right">
+                <div class="s-col-shrink">
                     <button type="button" class="pure-button pure-button-primary pt-2" @click="goToCreateNewPage()" v-if="superAccess" th:text="#{script.all.message.4}">Create</button>
                 </div>
             </div>

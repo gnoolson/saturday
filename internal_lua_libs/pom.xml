@@ -27,10 +27,10 @@
     <dependencies>
 
         <dependency>
-            <groupId>com.github.gnoolson</groupId>
-<!--            <groupId>gnoolson</groupId>-->
+<!--            <groupId>com.github.gnoolson</groupId>-->
+            <groupId>gnoolson</groupId>
             <artifactId>luaj-utils</artifactId>
-            <version>3.1.1</version>
+            <version>3.3.0-dev-1</version>
         </dependency>
 
         <dependency>

@@ -200,10 +200,10 @@
         </dependency>
 
         <dependency>
-            <groupId>com.github.gnoolson</groupId>
-<!--        <groupId>gnoolson.saturday</groupId>-->
+<!--            <groupId>com.github.gnoolson</groupId>-->
+                        <groupId>gnoolson.saturday</groupId>
             <artifactId>saturday-plugin-api</artifactId>
-            <version>3.0.0</version>
+            <version>5.0.0-dev-1</version>
         </dependency>
 
         <dependency>

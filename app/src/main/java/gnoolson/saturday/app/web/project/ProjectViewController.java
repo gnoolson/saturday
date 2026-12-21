@@ -1,8 +1,6 @@
 package gnoolson.saturday.app.web.project;
 
-import gnoolson.saturday.app.web.SecurityUtil;
 import gnoolson.saturday.common.model.vo.ProjectId;
-import gnoolson.saturday.common.model.vo.Role;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.security.access.prepost.PreAuthorize;

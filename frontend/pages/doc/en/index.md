@@ -20,6 +20,7 @@
 - [The print() function](/doc/script#print)
 - [Log](/doc/script#log)
 - [Troubleshooting](/doc/script#troubleshooting)
+- [Dev](/doc/script#dev)
 - [Fields](/doc/script#fields)
 
 
@@ -31,6 +32,7 @@
 - [Log](/doc/lua_modules#log)
 - [Client](/doc/lua_modules#client)
 - [ByteArray](/doc/lua_modules#byte_array)
+- [Promise](/doc/lua_modules#promise)  
 - [open_dashboard](/doc/lua_modules#open_dashboard)
 - [client_info](/doc/lua_modules#client_info)
 - [db (plugin)](/plugin/db/doc)

@@ -1,11 +1,14 @@
 package gnoolson.saturday.app.script.lib;
 
-import gnoolson.saturday.common.model.vo.ScriptId;
+import gnoolson.saturday.lua_script_executor.lib.SafeLuaCallbackExecutor;
 import gnoolson.saturday.lua_script_executor.lib.LuaLib;
 import gnoolson.saturday.lua_script_executor.lib.LuaLibFactory;
 import gnoolson.saturday.lua_script_executor.lib.LuaModule;
 import gnoolson.saturday_plugin_api.Functionality;
+import org.luaj.vm2.LuaFunction;
 import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
+import org.luaj.vm2.Varargs;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,11 +23,11 @@ public class LuaLibProviderImpl implements LuaLibProvider {
      *
      * */
     @Override
-    public List<LuaLib> initLibs(ScriptId scriptId) {
+    public List<LuaLib> initLibs(String scriptId, SafeLuaCallbackExecutor safeLuaCallbackExecutor) {
         List<LuaLib> result = new ArrayList<>();
 
         for (LuaLibFactory luaLibFactory : luaLibFactories) {
-            result.add(luaLibFactory.getInstance(scriptId.getValue().toString()));
+            result.add(luaLibFactory.getInstance(scriptId, safeLuaCallbackExecutor));
         }
 
         return result;
@@ -57,8 +60,16 @@ public class LuaLibProviderImpl implements LuaLibProvider {
             }
 
             @Override
-            public LuaLib getInstance(String scriptId) {
-                gnoolson.saturday_plugin_api.LuaModule module = luaModuleFactory.getInstance(scriptId);
+            public LuaLib getInstance(String scriptId, SafeLuaCallbackExecutor safeLuaCallbackExecutor) {
+
+                gnoolson.saturday_plugin_api.SafeLuaCallbackExecutor callbackExecutor = new gnoolson.saturday_plugin_api.SafeLuaCallbackExecutor() {
+                    @Override
+                    public Varargs execute(LuaFunction luaFunction, LuaValue... luaValues) {
+                        return safeLuaCallbackExecutor.execute(luaFunction, luaValues);
+                    }
+                };
+
+                gnoolson.saturday_plugin_api.LuaModule module = luaModuleFactory.getInstance(scriptId, callbackExecutor);
                 return new LuaModule() {
                     @Override
                     public String name() {

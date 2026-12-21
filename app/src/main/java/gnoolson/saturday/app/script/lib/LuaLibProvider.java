@@ -1,6 +1,6 @@
 package gnoolson.saturday.app.script.lib;
 
-import gnoolson.saturday.common.model.vo.ScriptId;
+import gnoolson.saturday.lua_script_executor.lib.SafeLuaCallbackExecutor;
 import gnoolson.saturday.lua_script_executor.lib.LuaLib;
 import gnoolson.saturday.lua_script_executor.lib.LuaLibFactory;
 
@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface LuaLibProvider {
 
-    List<LuaLib> initLibs(ScriptId scriptId);
+    List<LuaLib> initLibs(String scriptId, SafeLuaCallbackExecutor safeLuaCallbackExecutor);
 
     void addFactory(LuaLibFactory luaLibFactory);
 

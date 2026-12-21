@@ -16,4 +16,5 @@
 @replace("_print.md")
 @replace("_log.md")
 @replace("_troubleshooting.md")
+@replace("_dev.md")
 @replace("_fields.md")

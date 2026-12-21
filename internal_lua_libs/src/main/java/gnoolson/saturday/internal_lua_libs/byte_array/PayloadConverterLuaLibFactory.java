@@ -1,6 +1,7 @@
 package gnoolson.saturday.internal_lua_libs.byte_array;
 
 import gnoolson.saturday.internal_lua_libs.byte_array.lua.ByteArrayLuaTable;
+import gnoolson.saturday.lua_script_executor.lib.SafeLuaCallbackExecutor;
 import gnoolson.saturday.lua_script_executor.lib.LuaLib;
 import gnoolson.saturday.lua_script_executor.lib.LuaLibFactory;
 
@@ -18,7 +19,7 @@ public class PayloadConverterLuaLibFactory implements LuaLibFactory {
     }
 
     @Override
-    public LuaLib getInstance(String scriptId) {
+    public LuaLib getInstance(String scriptId, SafeLuaCallbackExecutor safeLuaCallbackExecutor) {
         return byteArrayLuaTable;
     }
 

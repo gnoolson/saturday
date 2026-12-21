@@ -2,7 +2,6 @@ package gnoolson.saturday.app.script.launch;
 
 import gnoolson.saturday.app.script.ScriptData;
 import gnoolson.saturday.app.script.ScriptDataProvider;
-import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.common.cache.CachingTime;
 import gnoolson.saturday.common.model.vo.ProjectId;
 import gnoolson.saturday.common.model.vo.ScriptId;
@@ -25,9 +24,9 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ScriptLauncherForDev {
 
+    private final ScriptName DEV_SCRIPT_NAME = ScriptName.of("Dev");
     private final ScriptExecutor scriptExecutor;
     private final ScriptRepositoryGateway scriptRepositoryGateway;
-    private final LuaLibProvider luaLibProvider;
 
     /*
      *
@@ -39,8 +38,7 @@ public class ScriptLauncherForDev {
                         Code code,
                         Collection<ScriptId> includedScriptIds) {
 
-        ScriptId tempScriptId = ScriptId.random(); // Need to change real id to random id
-        return scriptExecutor.execute(functionalities, tempScriptId, new ScriptDataProviderImpl(projectId, code, includedScriptIds), luaLibProvider.initLibs(scriptId));
+        return scriptExecutor.dev(functionalities, scriptId, new ScriptDataProviderImpl(projectId, code, includedScriptIds));
     }
 
     /*
@@ -67,12 +65,12 @@ public class ScriptLauncherForDev {
                     continue;
 
                 includedScripts.add(
-                        new ScriptData.Script(includedScript.getName(), includedScript.getCode())
+                        new ScriptData.Script(includedScript.getId(), includedScript.getName(), includedScript.getCode())
                 );
             }
 
             return new ScriptData(
-                    new ScriptData.Script(ScriptName.of("Dev"), code),
+                    new ScriptData.Script(scriptId, DEV_SCRIPT_NAME, code),
                     includedScripts,
                     CachingTime.notCacheable()
             );

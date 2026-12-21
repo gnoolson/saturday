@@ -28,7 +28,7 @@ public class MoquetteMQTTBroker implements MQTTBroker {
      *
      */
     public void start(PositiveNumber port, boolean allowAnonymousConnections) {
-        if(useBrokerConfigurationOnly) {
+        if (useBrokerConfigurationOnly) {
             startServer();
         } else {
             startServer(port, allowAnonymousConnections);
@@ -50,9 +50,9 @@ public class MoquetteMQTTBroker implements MQTTBroker {
     }
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     private void startServer(PositiveNumber port, boolean allowAnonymousConnections) {
         try {
             Properties configProps = new Properties();

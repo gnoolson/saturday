@@ -16,9 +16,9 @@ public class GlobalDataAdvice {
     private BuildProperties buildProperties;
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     @ModelAttribute
     public void addGlobalAttributes(Model model) {
         Role role = SecurityUtil.getRole();

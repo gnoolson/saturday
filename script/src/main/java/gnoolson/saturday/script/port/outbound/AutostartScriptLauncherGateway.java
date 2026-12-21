@@ -4,6 +4,6 @@ import gnoolson.saturday.common.model.vo.ScriptId;
 
 public interface AutostartScriptLauncherGateway {
 
-    void execute(ScriptId scriptId);
+    void execute(ScriptId scriptId, boolean scriptWasEnabled);
 
 }

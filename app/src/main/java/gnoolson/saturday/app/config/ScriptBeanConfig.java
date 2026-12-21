@@ -3,6 +3,7 @@ package gnoolson.saturday.app.config;
 import gnoolson.locker.Locker;
 import gnoolson.saturday.app.script.*;
 import gnoolson.saturday.app.script.launch.ScriptExecutor;
+import gnoolson.saturday.app.script.launch.ScriptLauncherForScriptErrorHandler;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProviderImpl;
 import gnoolson.saturday.app.script.lib.LuaLibProvider;
@@ -41,6 +42,7 @@ import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardLuaLibFac
 import gnoolson.saturday.internal_lua_libs.output.OutputFunctionalityFactory;
 import gnoolson.saturday.internal_lua_libs.output.OutputLuaLibFactory;
 import gnoolson.saturday.internal_lua_libs.std.StdLuaLibFactory;
+import gnoolson.saturday.lua_script_executor.SafeLuaCallbackExecutorGateway;
 import gnoolson.saturday.lua_script_executor.LuaScriptExecutor;
 import gnoolson.saturday.lua_script_executor.LuaScriptExecutorLuajImpl;
 import gnoolson.saturday.lua_script_executor.Sandbox;
@@ -138,10 +140,15 @@ public class ScriptBeanConfig {
     }
 
     @Bean
-    public ScriptExecutor scriptBean10(@Value("${gnoolson.saturday.script.lua.lib}") String luaLibPath, @Value("${gnoolson.saturday.script.lua.full_access}") boolean luajFullAccess, LuaScriptExecutor luaScriptExecutor, @Qualifier("SandboxCache") gnoolson.saturday.common.cache.Cache<ScriptId, Sandbox> cache) throws FileNotFoundException {
+    public ScriptExecutor scriptBean10(@Value("${gnoolson.saturday.script.lua.lib}") String luaLibPath,
+                                       @Value("${gnoolson.saturday.script.lua.full_access}") boolean luajFullAccess,
+                                       LuaScriptExecutor luaScriptExecutor,
+                                       SafeLuaCallbackExecutorGateway safeLuaCallbackExecutorGateway,
+                                       @Qualifier("SandboxCache") gnoolson.saturday.common.cache.Cache<ScriptId, Sandbox> cache,
+                                       LuaLibProvider luaLibProvider) throws FileNotFoundException {
 
         File file = ResourceUtils.getFile(luaLibPath);
-        return new ScriptExecutor(file, luajFullAccess, luaScriptExecutor, cache);
+        return new ScriptExecutor(file, luajFullAccess, luaScriptExecutor, cache, luaLibProvider, safeLuaCallbackExecutorGateway);
     }
 
 
@@ -241,22 +248,18 @@ public class ScriptBeanConfig {
 
     @Bean
     public ScriptControlUseCase scriptBean19(ScriptRepositoryGateway scriptRepositoryGateway, TransactionStarter transactionStarter, Locker locker, EventBus eventBus, AutostartScriptLauncherGateway autostartScriptLauncherGateway) {
-
         return new ScriptControlUseCaseImpl(scriptRepositoryGateway, transactionStarter, locker, eventBus, autostartScriptLauncherGateway);
     }
 
     @Bean
     public DeleteScriptUseCase scriptBean20(ScriptRepositoryGateway scriptRepositoryGateway, TransactionStarter transactionStarter, LocalEventBus localEventBus, Locker locker) {
-
         return new DeleteScriptUseCaseImpl(scriptRepositoryGateway, transactionStarter, localEventBus, locker);
     }
 
     @Bean
     public ClearErrorsAndUnblockUseCase scriptBean21(ScriptRepositoryGateway scriptRepositoryGateway, ScriptErrorRepositoryGateway scriptErrorRepositoryGateway, TransactionStarter transactionStarter) {
-
         return new ClearErrorsAndUnblockUseCaseImpl(scriptErrorRepositoryGateway, scriptRepositoryGateway, transactionStarter);
     }
-
 
     @Bean
     public ScriptErrorHandler scriptBean22(TimeProvider timeProvider, TransactionStarter transactionStarter, ScriptErrorRepositoryGateway scriptErrorRepositoryGateway, @Value("${gnoolson.saturday.script.max_errors}") int maxErrors, ScriptRepositoryGateway scriptRepositoryGateway, EventBus eventBus) {
@@ -315,6 +318,21 @@ public class ScriptBeanConfig {
     @Bean
     public IsDebugEnabledUseCase scriptBean34(IsDebugEnabledGateway isDebugEnabledGateway) {
         return new IsDebugEnabledUseCaseImpl(isDebugEnabledGateway);
+    }
+
+    @Bean
+    public SafeLuaCallbackExecutorGateway scriptBean35(Locker locker, @Value("${gnoolson.saturday.script.lua.max_execution_time}") long maxExecutionTime, ScriptErrorEventPublisher scriptErrorHandler) {
+        return new SafeLuaCallbackExecutorGatewayImpl(locker, maxExecutionTime, scriptErrorHandler);
+    }
+
+    @Bean
+    public ScriptErrorEventListener scriptBean36(EventBus eventBus, ScriptErrorHandler scriptErrorHandler, ScriptLauncherForScriptErrorHandler scriptLauncherForScriptErrorHandler) {
+        return new ScriptErrorEventListener(eventBus, scriptErrorHandler, scriptLauncherForScriptErrorHandler);
+    }
+
+    @Bean
+    public ScriptErrorEventPublisher scriptBean37(EventBus eventBus) {
+        return new ScriptErrorEventPublisherImpl(eventBus);
     }
 
 }

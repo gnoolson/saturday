@@ -1,8 +1,6 @@
 package gnoolson.saturday.app.web.subscription;
 
-import gnoolson.saturday.app.web.SecurityUtil;
 import gnoolson.saturday.common.model.vo.EmptyId;
-import gnoolson.saturday.common.model.vo.Role;
 import gnoolson.saturday.common.model.vo.SubscriptionId;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;

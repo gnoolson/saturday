@@ -26,7 +26,7 @@ public class DemoRepositoryGatewayImpl implements DemoRepositoryGateway {
     public void save(boolean flag) {
         File file = new File(configFolder.getAbsolutePath() + File.separator + FILE_NAME);
         try {
-            if(file.exists())
+            if (file.exists())
                 return;
             file.createNewFile();
         } catch (IOException e) {

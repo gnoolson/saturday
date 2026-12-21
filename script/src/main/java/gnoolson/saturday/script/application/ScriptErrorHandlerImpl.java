@@ -104,5 +104,4 @@ public class ScriptErrorHandlerImpl implements ScriptErrorHandler {
         });
     }
 
-
 }

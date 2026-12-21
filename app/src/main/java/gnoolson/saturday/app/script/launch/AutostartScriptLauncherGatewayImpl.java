@@ -1,8 +1,8 @@
 package gnoolson.saturday.app.script.launch;
 
 import gnoolson.locker.Locker;
+import gnoolson.saturday.app.script.ScriptErrorEventPublisher;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
-import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.common.cache.Cache;
 import gnoolson.saturday.common.locker.LockId;
 import gnoolson.saturday.common.model.vo.ScriptId;
@@ -13,7 +13,6 @@ import gnoolson.saturday.internal_lua_libs.dashboard.SendDashboardDataGateway;
 import gnoolson.saturday.internal_lua_libs.log.LogGateway;
 import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardsProviderGateway;
 import gnoolson.saturday.lua_script_executor.lib.Functionality;
-import gnoolson.saturday.script.application.ScriptErrorHandler;
 import gnoolson.saturday.script.model.entity.Script;
 import gnoolson.saturday.script.model.exception.ScriptNotFoundException;
 import gnoolson.saturday.script.model.vo.DefaultField;
@@ -31,31 +30,30 @@ import java.util.Map;
 @Component
 public class AutostartScriptLauncherGatewayImpl extends CommonScriptLauncher implements AutostartScriptLauncherGateway {
 
-    private final ErrorScriptLauncher errorScriptLauncher;
+    private final ScriptErrorEventPublisher scriptErrorEventPublisher;
 
     /*
      *
      *
      * */
-    public AutostartScriptLauncherGatewayImpl(ScriptErrorHandler scriptErrorHandler,
-                                              ScriptExecutor scriptExecutor,
-                                              ScriptRepositoryGateway scriptRepositoryGateway,
-                                              Locker locker,
-                                              LuaLibFunctionalityProvider luaLibFunctionalityProvider,
-                                              PublishMessageGateway publishMessageGateway,
-                                              ClientsInProjectProviderGateway clientsInProjectProviderGateway,
-                                              @Qualifier("LogCache")
-                                              Cache<ScriptId, LogGateway> logCache,
-                                              ErrorScriptLauncher errorScriptLauncher,
-                                              SendDashboardDataGateway sendDashboardDataGateway,
-                                              OpenDashboardsProviderGateway openDashboardsProviderGateway,
-                                              LuaLibProvider luaLibProvider
-                                              ) {
+    public AutostartScriptLauncherGatewayImpl(
+            ScriptExecutor scriptExecutor,
+            ScriptRepositoryGateway scriptRepositoryGateway,
+            Locker locker,
+            LuaLibFunctionalityProvider luaLibFunctionalityProvider,
+            PublishMessageGateway publishMessageGateway,
+            ClientsInProjectProviderGateway clientsInProjectProviderGateway,
+            @Qualifier("LogCache")
+            Cache<ScriptId, LogGateway> logCache,
+            SendDashboardDataGateway sendDashboardDataGateway,
+            OpenDashboardsProviderGateway openDashboardsProviderGateway,
+            ScriptErrorEventPublisher scriptErrorEventPublisher
+    ) {
 
-        super(scriptErrorHandler, scriptExecutor, scriptRepositoryGateway, locker, luaLibFunctionalityProvider,
-                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway, luaLibProvider);
+        super(scriptExecutor, scriptRepositoryGateway, locker, luaLibFunctionalityProvider,
+                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway);
 
-        this.errorScriptLauncher = errorScriptLauncher;
+        this.scriptErrorEventPublisher = scriptErrorEventPublisher;
     }
 
     /*
@@ -63,7 +61,7 @@ public class AutostartScriptLauncherGatewayImpl extends CommonScriptLauncher imp
      *
      * */
     @Override
-    public void execute(ScriptId scriptId) {
+    public void execute(ScriptId scriptId, boolean scriptWasEnabled) {
         try (Locker.LockHandle ignore = locker.lockIds(LockId.of(scriptId))) {
             Script script = scriptRepositoryGateway.find(scriptId).orElseThrow(() -> new ScriptNotFoundException(scriptId));
 
@@ -85,15 +83,17 @@ public class AutostartScriptLauncherGatewayImpl extends CommonScriptLauncher imp
             argsData.put(DefaultField.SOURCE, "AUTOSTART");
             argsData.put(DefaultField.SCRIPT_ID, scriptId.getValue().toString());
             argsData.put(DefaultField.PROJECT_ID, script.getProjectId().getValue().toString());
+            argsData.put("scriptWasEnabled", scriptWasEnabled);
+
             args.setup(argsData);
 
             try {
-                scriptExecutor.execute(functionalities, scriptId, scriptDataProvider, luaLibProvider.initLibs(scriptId));
+                scriptExecutor.prod(functionalities, scriptId, scriptDataProvider);
             } catch (Exception ex) {
                 if (log.isDebugEnabled())
                     log.debug("Exception", ex);
 
-                scriptErrorHandler.execute(scriptId, ex, errorScriptLauncher);
+                scriptErrorEventPublisher.execute(scriptId, ex);
             }
         }
     }

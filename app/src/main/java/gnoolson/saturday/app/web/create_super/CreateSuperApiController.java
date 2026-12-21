@@ -1,7 +1,7 @@
 package gnoolson.saturday.app.web.create_super;
 
-import gnoolson.saturday.app.web.dto.ValidationResultDto;
 import gnoolson.saturday.app.web.create_super.dto.CreateSuperDto;
+import gnoolson.saturday.app.web.dto.ValidationResultDto;
 import gnoolson.saturday.common.model.vo.Username;
 import gnoolson.saturday.user.model.vo.Password;
 import gnoolson.saturday.user.port.inbound.CreateFirstSuperUseCase;
@@ -30,9 +30,9 @@ public class CreateSuperApiController {
     private final BCryptPasswordEncoder passwordEncoder;
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     @PostMapping
     public ResponseEntity<Object> createSuperUser(@RequestBody @Valid CreateSuperDto createSuperDto, BindingResult result) {
         if (result.hasErrors()) {

@@ -57,7 +57,7 @@ public class ScheduleStarter implements ScheduleStarterGateway {
 
             try {
                 targetTask.run();
-            }catch (Exception e) {
+            } catch (Exception e) {
                 log.warn("Exception", e);
             } finally {
                 isRunning.set(false);

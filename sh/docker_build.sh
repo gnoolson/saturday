@@ -103,8 +103,8 @@ cp "demo/demo.zip" "$TEMP_FOLDER_SATURDAY/demo/"
 # -----------------------------------------------------------------------------
 
 mkdir -p \
-    "$TEMP_FOLDER_SATURDAY/log/scripts" \
-    "$RELEASE_FOLDER/log/scripts"
+    "$TEMP_FOLDER_SATURDAY/log/script" \
+    "$RELEASE_FOLDER/log/script"
 
 
 # -----------------------------------------------------------------------------
@@ -155,7 +155,7 @@ done
 
 
 # COPY TG PLUGIN
-copy_plugin "telegram-bot" "../telegram-bot-saturday-plugin/" "$TEMP_FOLDER_SATURDAY/defaults/plugins/tg"
+copy_plugin "a-telegram-bot" "../a-telegram-bot-saturday-plugin/" "$TEMP_FOLDER_SATURDAY/defaults/plugins/tg"
 
 # -----------------------------------------------------------------------------
 

@@ -1,7 +1,5 @@
 package gnoolson.saturday.app.web.script;
 
-import gnoolson.saturday.app.web.SecurityUtil;
-import gnoolson.saturday.common.model.vo.Role;
 import gnoolson.saturday.common.model.vo.ScriptId;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -25,12 +23,12 @@ public class ScriptViewController {
     private int maxNumberOfErrors;
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     @GetMapping("/all")
     public String scriptsPage(Model model) {
-         return "script/all/index";
+        return "script/all/index";
     }
 
     @PreAuthorize("hasRole('SUPER')")

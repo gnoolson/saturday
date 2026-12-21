@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class Script {
 
+    private final String id;
     private final String name;
     private final String code;
 

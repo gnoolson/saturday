@@ -14,7 +14,8 @@
 
 # Classes
 
-[ByteArray](/doc/lua_modules#byte_array)
+[ByteArray](/doc/lua_modules#byte_array)  
+[Promise](/doc/lua_modules#promise)  
 
 # Additional modules
 
@@ -91,11 +92,12 @@ xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx  -- subscription ID (string)
 ### Script triggered by autostart
 
 ```lua
-Output.print(Args.projectId, Args.scriptId, Args.source)
+Output.print(Args.projectId, Args.scriptId, Args.source, Args.scriptWasEnabled)
 --[[
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- project ID (string)
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- script ID (string)
 AUTOSTART                           -- trigger source (string)
+true | false                        -- after enabling the script
 ]]
 ```
 
@@ -1219,6 +1221,10 @@ Output.print(a, b, c1, c2, c3, c4, d, e)
 ```
 
 ---
+
+@replace("_promise.md")
+
+
 
 <h1 class="pt-5" id="open_dashboard">open_dashboard</h1>
 

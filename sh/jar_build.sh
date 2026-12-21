@@ -69,7 +69,7 @@ cp "demo/demo.zip" "$RELEASE_FOLDER/demo/"
 
 # -----------------------------------------------------------------------------
 
-mkdir -p "$RELEASE_FOLDER/log/scripts"
+mkdir -p "$RELEASE_FOLDER/log/script"
 
 # -----------------------------------------------------------------------------
 
@@ -116,7 +116,8 @@ done
 
 
 # COPY TG PLUGIN
-copy_plugin "telegram-bot" "../telegram-bot-saturday-plugin/" "$RELEASE_FOLDER/plugins/tg"
+copy_plugin "a-telegram-bot" "../a-telegram-bot-saturday-plugin/" "$RELEASE_FOLDER/plugins/tg"
+
 
 
 # -----------------------------------------------------------------------------

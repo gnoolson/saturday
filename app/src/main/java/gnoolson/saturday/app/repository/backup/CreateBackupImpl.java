@@ -1,6 +1,5 @@
 package gnoolson.saturday.app.repository.backup;
 
-import gnoolson.saturday.common.model.vo.PositiveNumber;
 import gnoolson.saturday.common.time.TimeProvider;
 import gnoolson.saturday.common.transaction.TransactionStarter;
 import lombok.RequiredArgsConstructor;

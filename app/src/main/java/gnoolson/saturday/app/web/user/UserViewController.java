@@ -1,7 +1,5 @@
 package gnoolson.saturday.app.web.user;
 
-import gnoolson.saturday.app.web.SecurityUtil;
-import gnoolson.saturday.common.model.vo.Role;
 import gnoolson.saturday.user.model.vo.Language;
 import gnoolson.saturday.user.port.inbound.GetAllAvailableLanguagesUseCase;
 import lombok.RequiredArgsConstructor;

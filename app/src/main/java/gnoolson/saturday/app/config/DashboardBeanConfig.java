@@ -18,7 +18,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.util.ResourceUtils;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
@@ -29,9 +28,9 @@ public class DashboardBeanConfig {
     public Mode mode;
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     @Bean
     public GetOpenDashboardsUseCase dashboardBean(OpenDashboardsService openDashboardsService) {
         return new GetOpenDashboardsInProjectUseCaseImpl(openDashboardsService);
@@ -110,7 +109,7 @@ public class DashboardBeanConfig {
     @Bean
     public GetDefaultHtmlTemplateUseCase dashboardBean12(@Value("${gnoolson.saturday.dashboard.template}") String path) throws IOException {
         File file = ResourceUtils.getFile(path);
-        if(mode == Mode.DEV) {
+        if (mode == Mode.DEV) {
             return new GetDefaultHtmlTemplateUseCaseImpl(() -> {
                 try {
                     return Html.of(FileUtils.readFileToString(file, StandardCharsets.UTF_8));
@@ -118,7 +117,7 @@ public class DashboardBeanConfig {
                     throw new RuntimeException(e);
                 }
             });
-        } else if(mode == Mode.PROD) {
+        } else if (mode == Mode.PROD) {
             Html html = Html.of(FileUtils.readFileToString(file, StandardCharsets.UTF_8));
             return new GetDefaultHtmlTemplateUseCaseImpl(() -> html);
         } else {
@@ -163,7 +162,7 @@ public class DashboardBeanConfig {
     public GetSaturdayTopUseCase dashboardBean18(@Value("${gnoolson.saturday.dashboard.top}") String path) throws IOException {
         File file = ResourceUtils.getFile(path);
 
-        if(mode == Mode.DEV) {
+        if (mode == Mode.DEV) {
             return new GetSaturdayTopUseCaseImpl(() -> {
                 try {
                     return Html.of(FileUtils.readFileToString(file, StandardCharsets.UTF_8));
@@ -171,7 +170,7 @@ public class DashboardBeanConfig {
                     throw new RuntimeException(e);
                 }
             });
-        } else if(mode == Mode.PROD) {
+        } else if (mode == Mode.PROD) {
             Html html = Html.of(FileUtils.readFileToString(file, StandardCharsets.UTF_8));
             return new GetSaturdayTopUseCaseImpl(() -> html);
         } else {

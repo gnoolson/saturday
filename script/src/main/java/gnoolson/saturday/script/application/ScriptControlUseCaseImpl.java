@@ -53,7 +53,7 @@ public class ScriptControlUseCaseImpl implements ScriptControlUseCase {
 
                     if (flag && script.isAutostart()) {
                         executor.submit(()->{
-                            autostartScriptLauncherGateway.execute(id);
+                            autostartScriptLauncherGateway.execute(id, true);
                         });
                     };
                 });

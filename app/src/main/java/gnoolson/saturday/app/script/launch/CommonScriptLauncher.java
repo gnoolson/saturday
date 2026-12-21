@@ -4,7 +4,6 @@ import gnoolson.locker.Locker;
 import gnoolson.saturday.app.script.ScriptData;
 import gnoolson.saturday.app.script.ScriptDataProvider;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
-import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.common.cache.Cache;
 import gnoolson.saturday.common.model.vo.ScriptId;
 import gnoolson.saturday.internal_lua_libs.client.Client;
@@ -18,7 +17,6 @@ import gnoolson.saturday.internal_lua_libs.log.LogGateway;
 import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardFunctionality;
 import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardsProviderGateway;
 import gnoolson.saturday.lua_script_executor.lib.Functionality;
-import gnoolson.saturday.script.application.ScriptErrorHandler;
 import gnoolson.saturday.script.model.entity.Script;
 import gnoolson.saturday.script.model.exception.ScriptNotFoundException;
 import gnoolson.saturday.script.port.outbound.ScriptRepositoryGateway;
@@ -34,7 +32,6 @@ import java.util.Optional;
 @Log4j2
 public class CommonScriptLauncher {
 
-    protected final ScriptErrorHandler scriptErrorHandler;
     protected final ScriptExecutor scriptExecutor;
     protected final ScriptRepositoryGateway scriptRepositoryGateway;
     protected final Locker locker;
@@ -45,7 +42,6 @@ public class CommonScriptLauncher {
     protected final ScriptDataProvider scriptDataProvider = new ScriptDataProviderImpl();
     protected final SendDashboardDataGateway sendDashboardDataGateway;
     protected final OpenDashboardsProviderGateway openDashboardsProviderGateway;
-    protected final LuaLibProvider luaLibProvider;
 
     /*
      *
@@ -112,16 +108,17 @@ public class CommonScriptLauncher {
                     continue;
 
                 includedScripts.add(
-                        new ScriptData.Script(includedScript.getName(), includedScript.getCode())
+                        new ScriptData.Script(includedScript.getId(), includedScript.getName(), includedScript.getCode())
                 );
             }
 
             return new ScriptData(
-                    new ScriptData.Script(script.getName(), script.getCode()),
+                    new ScriptData.Script(script.getId(), script.getName(), script.getCode()),
                     includedScripts,
                     script.getCachingTime()
             );
         }
+
     }
 
 }

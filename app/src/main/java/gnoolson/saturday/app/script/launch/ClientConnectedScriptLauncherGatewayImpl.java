@@ -1,8 +1,8 @@
 package gnoolson.saturday.app.script.launch;
 
 import gnoolson.locker.Locker;
+import gnoolson.saturday.app.script.ScriptErrorEventPublisher;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
-import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.client.port.outbound.ClientConnectedScriptLauncherGateway;
 import gnoolson.saturday.common.cache.Cache;
 import gnoolson.saturday.common.locker.LockId;
@@ -15,7 +15,6 @@ import gnoolson.saturday.internal_lua_libs.dashboard.SendDashboardDataGateway;
 import gnoolson.saturday.internal_lua_libs.log.LogGateway;
 import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardsProviderGateway;
 import gnoolson.saturday.lua_script_executor.lib.Functionality;
-import gnoolson.saturday.script.application.ScriptErrorHandler;
 import gnoolson.saturday.script.model.entity.Script;
 import gnoolson.saturday.script.model.exception.ScriptNotFoundException;
 import gnoolson.saturday.script.model.vo.DefaultField;
@@ -32,30 +31,29 @@ import java.util.Map;
 @Component
 public class ClientConnectedScriptLauncherGatewayImpl extends CommonScriptLauncher implements ClientConnectedScriptLauncherGateway {
 
-    private final ErrorScriptLauncher errorScriptLauncher;
+    private final ScriptErrorEventPublisher scriptErrorEventPublisher;
 
     /*
      *
      *
      * */
-    public ClientConnectedScriptLauncherGatewayImpl(ScriptErrorHandler scriptErrorHandler,
-                                                    ScriptExecutor scriptExecutor,
-                                                    ScriptRepositoryGateway scriptRepositoryGateway,
-                                                    Locker locker,
-                                                    LuaLibFunctionalityProvider luaLibFunctionalityProvider,
-                                                    PublishMessageGateway publishMessageGateway,
-                                                    ClientsInProjectProviderGateway clientsInProjectProviderGateway,
-                                                    @Qualifier("LogCache")
-                                                    Cache<ScriptId, LogGateway> logCache,
-                                                    ErrorScriptLauncher errorScriptLauncher,
-                                                    SendDashboardDataGateway sendDashboardDataGateway,
-                                                    OpenDashboardsProviderGateway openDashboardsProviderGateway,
-                                                    LuaLibProvider luaLibProvider) {
+    public ClientConnectedScriptLauncherGatewayImpl(
+            ScriptExecutor scriptExecutor,
+            ScriptRepositoryGateway scriptRepositoryGateway,
+            Locker locker,
+            LuaLibFunctionalityProvider luaLibFunctionalityProvider,
+            PublishMessageGateway publishMessageGateway,
+            ClientsInProjectProviderGateway clientsInProjectProviderGateway,
+            @Qualifier("LogCache")
+            Cache<ScriptId, LogGateway> logCache,
+            SendDashboardDataGateway sendDashboardDataGateway,
+            OpenDashboardsProviderGateway openDashboardsProviderGateway,
+            ScriptErrorEventPublisher scriptErrorEventPublisher) {
 
-        super(scriptErrorHandler, scriptExecutor, scriptRepositoryGateway, locker, luaLibFunctionalityProvider,
-                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway, luaLibProvider);
+        super(scriptExecutor, scriptRepositoryGateway, locker, luaLibFunctionalityProvider,
+                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway);
 
-        this.errorScriptLauncher = errorScriptLauncher;
+        this.scriptErrorEventPublisher = scriptErrorEventPublisher;
     }
 
     @Override
@@ -85,12 +83,12 @@ public class ClientConnectedScriptLauncherGatewayImpl extends CommonScriptLaunch
             args.setup(argsData);
 
             try {
-                scriptExecutor.execute(functionalities, scriptId, scriptDataProvider, luaLibProvider.initLibs(scriptId));
+                scriptExecutor.prod(functionalities, scriptId, scriptDataProvider);
             } catch (Exception ex) {
                 if (log.isDebugEnabled())
                     log.debug("Exception", ex);
 
-                scriptErrorHandler.execute(scriptId, ex, errorScriptLauncher);
+                scriptErrorEventPublisher.execute(scriptId, ex);
             }
         }
     }

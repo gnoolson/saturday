@@ -1,7 +1,6 @@
 package gnoolson.saturday.app.config;
 
 import gnoolson.saturday.broker.model.MQTTBroker;
-import gnoolson.saturday.broker.port.inbount.ShutdownMQTTBrokerUseCase;
 import gnoolson.saturday.client.application.MQTTClientManager;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;

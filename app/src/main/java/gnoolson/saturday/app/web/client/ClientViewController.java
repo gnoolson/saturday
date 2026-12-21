@@ -1,9 +1,7 @@
 package gnoolson.saturday.app.web.client;
 
-import gnoolson.saturday.app.web.SecurityUtil;
 import gnoolson.saturday.common.model.vo.ClientId;
 import gnoolson.saturday.common.model.vo.EmptyId;
-import gnoolson.saturday.common.model.vo.Role;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;

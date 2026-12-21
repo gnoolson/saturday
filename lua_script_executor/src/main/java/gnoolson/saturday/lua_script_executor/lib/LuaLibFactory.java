@@ -4,6 +4,6 @@ public interface LuaLibFactory {
 
     String getLuaLibId();
 
-    LuaLib getInstance(String scriptId);
+    LuaLib getInstance(String scriptId, SafeLuaCallbackExecutor safeLuaCallbackExecutor);
 
 }

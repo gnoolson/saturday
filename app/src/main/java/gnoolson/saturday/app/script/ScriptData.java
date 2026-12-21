@@ -1,6 +1,7 @@
 package gnoolson.saturday.app.script;
 
 import gnoolson.saturday.common.cache.CachingTime;
+import gnoolson.saturday.common.model.vo.ScriptId;
 import gnoolson.saturday.common.model.vo.ScriptName;
 import gnoolson.saturday.script.model.vo.Code;
 import lombok.Getter;
@@ -19,6 +20,7 @@ public class ScriptData {
     @Getter
     @RequiredArgsConstructor
     public static class Script {
+        private final ScriptId id;
         private final ScriptName name;
         private final Code code;
     }

@@ -1,8 +1,8 @@
 package gnoolson.saturday.app.script.launch;
 
 import gnoolson.locker.Locker;
+import gnoolson.saturday.app.script.ScriptErrorEventPublisher;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
-import gnoolson.saturday.app.script.lib.LuaLibProvider;
 import gnoolson.saturday.common.cache.Cache;
 import gnoolson.saturday.common.locker.LockId;
 import gnoolson.saturday.common.model.vo.ScriptId;
@@ -14,7 +14,6 @@ import gnoolson.saturday.internal_lua_libs.log.LogGateway;
 import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardsProviderGateway;
 import gnoolson.saturday.lua_script_executor.ScriptLauncherGateway;
 import gnoolson.saturday.lua_script_executor.lib.Functionality;
-import gnoolson.saturday.script.application.ScriptErrorHandler;
 import gnoolson.saturday.script.model.entity.Script;
 import gnoolson.saturday.script.model.exception.ScriptNotFoundException;
 import gnoolson.saturday.script.model.vo.DefaultField;
@@ -32,14 +31,13 @@ import java.util.UUID;
 @Component
 public class ScriptLauncherGatewayImpl extends CommonScriptLauncher implements ScriptLauncherGateway {
 
-    private final ErrorScriptLauncher errorScriptLauncher;
+    private final ScriptErrorEventPublisher scriptErrorEventPublisher;
 
     /*
      *
      *
      * */
-    public ScriptLauncherGatewayImpl(ScriptErrorHandler scriptErrorHandler,
-                                     ScriptExecutor scriptExecutor,
+    public ScriptLauncherGatewayImpl(ScriptExecutor scriptExecutor,
                                      ScriptRepositoryGateway scriptRepositoryGateway,
                                      Locker locker,
                                      LuaLibFunctionalityProvider luaLibFunctionalityProvider,
@@ -49,12 +47,12 @@ public class ScriptLauncherGatewayImpl extends CommonScriptLauncher implements S
                                      Cache<ScriptId, LogGateway> logCache,
                                      SendDashboardDataGateway sendDashboardDataGateway,
                                      OpenDashboardsProviderGateway openDashboardsProviderGateway,
-                                     ErrorScriptLauncher errorScriptLauncher, LuaLibProvider luaLibProvider) {
+                                     ScriptErrorEventPublisher scriptErrorEventPublisher) {
 
-        super(scriptErrorHandler, scriptExecutor, scriptRepositoryGateway, locker, luaLibFunctionalityProvider,
-                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway, luaLibProvider);
+        super(scriptExecutor, scriptRepositoryGateway, locker, luaLibFunctionalityProvider,
+                publishMessageGateway, clientsInProjectProviderGateway, logCache, sendDashboardDataGateway, openDashboardsProviderGateway);
 
-        this.errorScriptLauncher = errorScriptLauncher;
+        this.scriptErrorEventPublisher = scriptErrorEventPublisher;
     }
 
     /*
@@ -92,12 +90,14 @@ public class ScriptLauncherGatewayImpl extends CommonScriptLauncher implements S
 
             argsFunctionality.setup(argsData);
 
-            scriptExecutor.execute(functionalities, scriptId, scriptDataProvider, luaLibProvider.initLibs(scriptId));
-        } catch (Exception ex) {
-            if (log.isDebugEnabled())
-                log.debug("Exception", ex);
+            try {
+                scriptExecutor.prod(functionalities, scriptId, scriptDataProvider);
+            } catch (Exception ex) {
+                if (log.isDebugEnabled())
+                    log.debug("Exception", ex);
 
-            scriptErrorHandler.execute(scriptId, ex, errorScriptLauncher);
+                scriptErrorEventPublisher.execute(scriptId, ex);
+            }
         }
     }
 

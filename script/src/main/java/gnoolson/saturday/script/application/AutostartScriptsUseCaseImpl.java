@@ -23,7 +23,7 @@ public class AutostartScriptsUseCaseImpl implements AutostartScriptsUseCase {
         List<Script> scripts = scriptRepositoryGateway.findAllAutostartScripts();
 
         for (Script script : scripts) {
-            autostartScriptLauncherGateway.execute(script.getId());
+            autostartScriptLauncherGateway.execute(script.getId(), false);
         }
     }
 

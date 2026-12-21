@@ -14,9 +14,12 @@ import org.luaj.vm2.lib.jse.JseOsLib;
 import java.io.File;
 import java.util.Collection;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class Sandbox {
 
+    @Getter
+    private final String scriptId;
     @Getter
     private final String scriptName;
     @Getter
@@ -26,6 +29,7 @@ public class Sandbox {
     private final List<LuaLib> libs;
     private final List<Script> includedScripts;
     private boolean includedScriptsLoaded;
+    private final AtomicBoolean valid = new AtomicBoolean();
 
     /*
      *
@@ -36,6 +40,7 @@ public class Sandbox {
         this.includedScripts = scriptData.getIncludedScripts();
 
         this.scriptName = scriptData.getScript().getName();
+        this.scriptId = scriptData.getScript().getId();
         this.globals = new Globals();
 
 
@@ -46,6 +51,10 @@ public class Sandbox {
         LuaC.install(this.globals);
 
         this.mainChunk = this.globals.load(scriptData.getScript().getCode(), scriptData.getScript().getName());
+    }
+
+    public boolean isValid(){
+        return valid.get();
     }
 
     public void release() {
@@ -66,6 +75,7 @@ public class Sandbox {
             loadIncludedScripts();
         }
         mainChunk.call();
+        valid.set(true);
     }
 
     /*
@@ -152,6 +162,10 @@ public class Sandbox {
                 throw new RuntimeException(String.format("Unsupported: \"%s\"", luaLib.getClass().getCanonicalName())); // +
             }
         }
+    }
+
+    public void invalid() {
+        valid.set(false);
     }
 
 }

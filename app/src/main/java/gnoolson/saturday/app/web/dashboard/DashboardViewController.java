@@ -3,7 +3,6 @@ package gnoolson.saturday.app.web.dashboard;
 import gnoolson.saturday.app.web.SecurityUtil;
 import gnoolson.saturday.common.model.vo.DashboardId;
 import gnoolson.saturday.common.model.vo.EmptyId;
-import gnoolson.saturday.common.model.vo.Role;
 import gnoolson.saturday.dashboard.model.exception.NotAuthorized;
 import gnoolson.saturday.dashboard.model.vo.DashboardHtml;
 import gnoolson.saturday.dashboard.model.vo.Html;
@@ -11,7 +10,6 @@ import gnoolson.saturday.dashboard.port.inbound.GetDashboardHtmlUseCase;
 import gnoolson.saturday.dashboard.port.inbound.GetSaturdayTopUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
-import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.MessageSource;
@@ -22,7 +20,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.util.ResourceUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,10 +27,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.thymeleaf.context.Context;
 import org.thymeleaf.spring5.SpringTemplateEngine;
 
-import javax.annotation.PostConstruct;
-import java.io.File;
 import java.net.URI;
-import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -114,18 +108,18 @@ public class DashboardViewController {
     }
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     @RequiredArgsConstructor
     public static class ThymeleafMessageWrapper {
         private final MessageSource messageSource;
         private final java.util.Locale locale;
 
         /*
-        *
-        *
-        * */
+         *
+         *
+         * */
         public String get(String key) {
             return messageSource.getMessage(key, null, "???" + key + "???", locale);
         }

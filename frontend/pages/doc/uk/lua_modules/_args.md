@@ -54,11 +54,12 @@ xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx  -- Id підписки (string)
 ### Автостарт запустив сценарій
 
 ```lua
-Output.print(Args.projectId, Args.scriptId, Args.source)
+Output.print(Args.projectId, Args.scriptId, Args.source, Args.scriptWasEnabled)
 --[[
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- Id проєкту (string)
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- Id сценарію (string)
 AUTOSTART                           -- Джерело запуску (string)
+true | false                        -- після увімкнення сценарія
 ]]
 ```
 

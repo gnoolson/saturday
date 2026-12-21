@@ -29,7 +29,7 @@ public class SubscriptionRepositoryGatewayImpl2 implements SubscriptionRepositor
                     TopicFilter.of(subscriptionEntity.getTopicFilter()),
                     ScriptId.of(subscriptionEntity.getScript().getId()),
                     QoS.of(subscriptionEntity.getQos())
-                    );
+            );
         })).collect(Collectors.toList());
     }
 

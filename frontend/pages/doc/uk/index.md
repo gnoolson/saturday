@@ -19,6 +19,7 @@
 - [Функція print()](/doc/script#print)
 - [Журнал](/doc/script#log)
 - [Усунення несправностей](/doc/script#troubleshooting)
+- [Dev](/doc/script#dev)
 - [Поля](/doc/script#fields)
 
 [Інжектовані сервіси, класи, модулі (Lua)](/doc/lua_modules)
@@ -29,6 +30,7 @@
 - [Log](/doc/lua_modules#log)
 - [Client](/doc/lua_modules#client)
 - [ByteArray](/doc/lua_modules#byte_array)
+- [Promise](/doc/lua_modules#promise)  
 - [open_dashboard](/doc/lua_modules#open_dashboard)
 - [client_info](/doc/lua_modules#client_info)
 - [db (plugin)](/plugin/db/doc)

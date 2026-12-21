@@ -23,6 +23,7 @@ public class LuaScriptExecutorLuajImpl implements LuaScriptExecutor {
             long now = System.currentTimeMillis();
 
             try {
+                LuaExecutionContext.enter(sandbox.getScriptId());
                 sandbox.executeScript();
                 long executionTime = System.currentTimeMillis() - now;
                 if (log.isDebugEnabled()) {
@@ -32,6 +33,7 @@ public class LuaScriptExecutorLuajImpl implements LuaScriptExecutor {
                 return executionTime;
             } finally {
                 sandbox.release();
+                LuaExecutionContext.exit();
             }
         };
 

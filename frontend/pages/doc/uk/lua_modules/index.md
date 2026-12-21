@@ -14,7 +14,8 @@
 
 # Класи
 
-[ByteArray](/doc/lua_modules#byte_array)
+[ByteArray](/doc/lua_modules#byte_array)  
+[Promise](/doc/lua_modules#promise)
 
 # Додаткові модулі
 
@@ -102,7 +103,8 @@ _Кожен сценарій має власний екземпляр інжек
 @replace("ba/_set_int8_sequence.md")
 @replace("ba/_set_string.md")
 @replace("ba/_set_c_string.md")
-@replace("ba/_example.md")
+@replace("ba/_example.md") 
+@replace("_promise.md")
 @replace("_open_dashboard.md")
 @replace("_client_info.md")
 
