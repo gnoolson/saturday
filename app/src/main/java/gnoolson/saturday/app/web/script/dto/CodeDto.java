@@ -24,7 +24,7 @@ public class CodeDto {
     private List<UUID> includedScripts;
 
     @NotNull
-    @Length(max = 5000) //TODO was 50_000
+    @Length(max = 50_000)
     private String code;
 
 }

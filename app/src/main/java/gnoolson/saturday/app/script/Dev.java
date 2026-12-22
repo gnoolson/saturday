@@ -2,8 +2,8 @@ package gnoolson.saturday.app.script;
 
 import gnoolson.saturday.common.model.vo.*;
 import gnoolson.saturday.common.time.vo.TimeInMs;
-import gnoolson.saturday.lua_script_executor.Output;
 import gnoolson.saturday.script.model.vo.Code;
+import gnoolson.saturday.script.model.vo.OutputSessionId;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -14,13 +14,11 @@ import java.util.UUID;
 
 public interface Dev {
 
-    ResponseDto execute(RequestDto requestDto);
+    TimeInMs execute(ScriptId scriptId, OutputSessionId outputSessionId, RequestDto requestDto);
 
     @Getter
     @RequiredArgsConstructor
     class RequestDto {
-        private final ProjectId projectId;
-        private final ScriptId id;
         private final Code code;
         private final Collection<ScriptId> includedScripts;
         private final ClientDto clientDto;
@@ -29,13 +27,6 @@ public interface Dev {
         private final boolean writeLogToOutput;
         private final boolean writeOutgoingMessageToOutput;
         private final boolean logDebugEnabled;
-    }
-
-    @Getter
-    @RequiredArgsConstructor
-    class ResponseDto {
-        private final Output output;
-        private final TimeInMs executionTime;
     }
 
     @Getter

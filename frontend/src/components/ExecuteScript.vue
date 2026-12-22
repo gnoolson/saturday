@@ -88,7 +88,7 @@ const options = [
 
 export default {
     name: "ExecuteScript",
-    props: ["output", "script", "messages"],
+    props: ["output", "script", "messages", "outputSessionId"],
     data() {
         return {
             logToOutput: true,
@@ -242,8 +242,8 @@ export default {
 
             this.closeDialog();
 
-            axios.post("/api/script/dev", dto).then((response) => {
-                const message = "-- " + utils.getFormattedTime(new Date()) + " execution time: " + response.data.executionTime + "ms\n\r" + response.data.output;
+            axios.post("/api/script/" + this.script.id +"/dev/" + outputSessionId, dto).then((response) => {
+                const message = "-- " + utils.getFormattedTime(new Date()) + " execution time: " + response.data + "ms\n\r";
                 this.$emit("executionResult", message);
                 this.waitExecutionResult = false;
             }, (error) => {

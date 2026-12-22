@@ -9,7 +9,7 @@ import gnoolson.saturday.app.utils.JSON;
 import gnoolson.saturday.common.HexFormat;
 import gnoolson.saturday.common.model.vo.*;
 import gnoolson.saturday.common.validator.DomainModelValidator;
-import gnoolson.saturday.script.model.exception.TestDataException;
+import gnoolson.saturday.script.model.exception.DevDataException;
 import gnoolson.saturday.script.model.vo.Code;
 
 import java.util.Collection;
@@ -26,10 +26,8 @@ public class DevRequestDtoMapper {
 
     public static Dev.RequestDto toDomainDto(JsonNode requestBody) {
         try {
-            ProjectId projectId = getProjectId(requestBody);
             Code code = getCode(requestBody);
             Collection<ScriptId> includedScripts = getScriptIds(requestBody);
-            ScriptId scriptId = getScriptId(requestBody);
             boolean writeLogToOutput = isLogToOutput(requestBody);
             boolean outgoingMessageWriteToOutput = isOutgoingMessageToOutput(requestBody);
             boolean logDebugEnabled = isLogDebugEnabled(requestBody);
@@ -40,8 +38,6 @@ public class DevRequestDtoMapper {
             Dev.ArgsDto argsDto = getArgsDto(mockData); // +
 
             return new Dev.RequestDto(
-                    projectId,
-                    scriptId,
                     code,
                     includedScripts,
                     clientDto,
@@ -52,7 +48,7 @@ public class DevRequestDtoMapper {
                     logDebugEnabled
             );
         } catch (Exception e) {
-            throw new TestDataException(e); // +
+            throw new DevDataException(e); // +
         }
     }
 
@@ -182,12 +178,12 @@ public class DevRequestDtoMapper {
         return code;
     }
 
-    public static ObjectNode toDto(Dev.ResponseDto responseDto) {
-        ObjectNode response = JSON.createObjectNode();
-        response.put("executionTime", responseDto.getExecutionTime().getValue());
-        response.put("output", responseDto.getOutput().toString());
-
-        return response;
-    }
+//    public static ObjectNode toDto(Dev.ResponseDto responseDto) {
+//        ObjectNode response = JSON.createObjectNode();
+//        response.put("executionTime", responseDto.getExecutionTime().getValue());
+//        response.put("output", responseDto.getOutput().toString());
+//
+//        return response;
+//    }
 
 }

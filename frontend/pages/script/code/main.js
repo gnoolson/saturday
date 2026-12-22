@@ -1,13 +1,14 @@
-import { initDragMe, restoreBottomPanel, minimizeBottomPanel } from "./page.js";
+import { initDragMe, restoreBottomPanel, minimizeBottomPanel } from "./page.js"
 import { createApp } from "vue"
-    ;
 import CodeMirror from "@/components/CodeMirror.vue"
 import IncludedScripts from "@/components/IncludedScripts.vue"
 import ExecuteScript from "@/components/ExecuteScript.vue"
 import timeout from "@/timeout.js"
 import ScriptRestApi from "@/rest_api/ScriptRestApi.js"
-import luaUtils from "@/lua-utils.js";
-import utils from "@/utils.js";
+import luaUtils from "@/lua-utils.js"
+import utils from "@/utils.js"
+import outputRepository from "@/output-repository.js"
+
 
 const app = {
     components: {
@@ -26,9 +27,11 @@ const app = {
         }, () => {
             this.output.show = true;
         });
+        outputRepository.setup(scriptId, outputSessionId, this.appendMessageToOutput)
     },
     data() {
         return {
+            outputSessionId,
             script: {
                 id: scriptId,
                 code: "",
@@ -195,6 +198,9 @@ const app = {
         },
         goToEditPage() {
             window.open("/script/" + scriptId + "/edit", "_blank");
+        },
+        appendMessageToOutput(message){
+            this.output.message += message
         }
     },
     computed: {

@@ -1,7 +1,9 @@
 package gnoolson.saturday.app.script;
 
+import gnoolson.locker.Locker;
 import gnoolson.saturday.app.script.launch.ScriptLauncherForDev;
 import gnoolson.saturday.app.script.lib.LuaLibFunctionalityProvider;
+import gnoolson.saturday.common.locker.LockId;
 import gnoolson.saturday.common.model.vo.DashboardId;
 import gnoolson.saturday.common.model.vo.OpenDashboardId;
 import gnoolson.saturday.common.model.vo.ProjectId;
@@ -22,13 +24,20 @@ import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardFunctiona
 import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardsProviderGateway;
 import gnoolson.saturday.lua_script_executor.Output;
 import gnoolson.saturday.lua_script_executor.lib.Functionality;
+import gnoolson.saturday.script.model.entity.Script;
+import gnoolson.saturday.script.model.exception.ScriptNotFoundException;
 import gnoolson.saturday.script.model.vo.Code;
 import gnoolson.saturday.script.model.vo.DefaultField;
+import gnoolson.saturday.script.model.vo.OutputResponse;
+import gnoolson.saturday.script.model.vo.OutputSessionId;
+import gnoolson.saturday.script.port.inbound.SendOutputUseCase;
+import gnoolson.saturday.script.port.outbound.ScriptRepositoryGateway;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
@@ -41,35 +50,47 @@ public class DevImpl implements Dev {
     private final gnoolson.saturday.common.cache.Cache<ScriptId, LogGateway> logCache;
     private final SendDashboardDataGateway sendDashboardDataGateway;
     private final OpenDashboardsProviderGateway openDashboardsProviderGateway;
-
+    private final ScriptRepositoryGateway scriptRepositoryGateway;
+    private final SendOutputUseCase sendOutputUseCase;
+    private final Locker locker;
+    
     /*
      *
      *
      * */
     @Override
-    public ResponseDto execute(RequestDto requestDto) {
-        ScriptId scriptId = requestDto.getId();
+    public TimeInMs execute(ScriptId scriptId, OutputSessionId outputSessionId, RequestDto requestDto) {
+        try (Locker.LockHandle ignore = locker.lockIds(LockId.of(scriptId))) {
+            Script script = scriptRepositoryGateway.find(scriptId).orElseThrow(() -> new ScriptNotFoundException(scriptId));
 
-        Output output = new Output();
-        TimeInMs executionTime;
+            Output output = new Output(outputSessionId.getValue(), new Output.SendOutputGateway() {
+                @Override
+                public void execute(UUID outputSessionId, String text) {
+                    sendOutputUseCase.execute(OutputSessionId.of(outputSessionId), new OutputResponse(text));
+                }
+            });
 
-        Collection<Functionality> functionalities = functionalityProvider.getFunctionalities();
+            TimeInMs executionTime;
 
-        setOutput(functionalities, output);
-        setupDashboard(functionalities, requestDto.getProjectId(), requestDto.getDashboard());
-        setupClient(functionalities, requestDto.getClientDto(), requestDto.isWriteOutgoingMessageToOutput());
-        setupClientsInfo(functionalities);
-        setupLog(functionalities, scriptId, requestDto.isWriteLogToOutput(), requestDto.isLogDebugEnabled());
-        setupArgs(requestDto.getProjectId(), functionalities, scriptId, requestDto.getArgs());
-        setupOpenDashboard(functionalities);
+            Collection<Functionality> functionalities = functionalityProvider.getFunctionalities();
 
-        Code code = requestDto.getCode();
-        Collection<ScriptId> includedScripts = requestDto.getIncludedScripts();
+            setOutput(functionalities, output);
+            setupDashboard(functionalities, script.getProjectId(), requestDto.getDashboard());
+            setupClient(functionalities, requestDto.getClientDto(), requestDto.isWriteOutgoingMessageToOutput());
+            setupClientsInfo(functionalities);
+            setupLog(functionalities, scriptId, requestDto.isWriteLogToOutput(), requestDto.isLogDebugEnabled());
+            setupArgs(script.getProjectId(), functionalities, scriptId, requestDto.getArgs());
+            setupOpenDashboard(functionalities);
 
-        long execute = scriptLauncher.execute(functionalities, requestDto.getProjectId(), scriptId, code, includedScripts);
-        executionTime = TimeInMs.of(execute);
+            Code code = requestDto.getCode();
+            Collection<ScriptId> includedScripts = requestDto.getIncludedScripts();
 
-        return new ResponseDto(output, executionTime);
+            long execute = scriptLauncher.execute(functionalities, script.getProjectId(), scriptId, code, includedScripts);
+            executionTime = TimeInMs.of(execute);
+
+            return executionTime;
+        }
+        
     }
 
     /*

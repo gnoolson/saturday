@@ -12,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
-// TODO
 @RequiredArgsConstructor
 public class ClientSubscriptionUpdater {
 

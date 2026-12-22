@@ -42,9 +42,9 @@ import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardLuaLibFac
 import gnoolson.saturday.internal_lua_libs.output.OutputFunctionalityFactory;
 import gnoolson.saturday.internal_lua_libs.output.OutputLuaLibFactory;
 import gnoolson.saturday.internal_lua_libs.std.StdLuaLibFactory;
-import gnoolson.saturday.lua_script_executor.SafeLuaCallbackExecutorGateway;
 import gnoolson.saturday.lua_script_executor.LuaScriptExecutor;
 import gnoolson.saturday.lua_script_executor.LuaScriptExecutorLuajImpl;
+import gnoolson.saturday.lua_script_executor.SafeLuaCallbackExecutorGateway;
 import gnoolson.saturday.lua_script_executor.Sandbox;
 import gnoolson.saturday.script.application.*;
 import gnoolson.saturday.script.model.vo.Code;
@@ -333,6 +333,26 @@ public class ScriptBeanConfig {
     @Bean
     public ScriptErrorEventPublisher scriptBean37(EventBus eventBus) {
         return new ScriptErrorEventPublisherImpl(eventBus);
+    }
+
+    @Bean
+    public RegistrationOutputRequestUseCase scriptBean38(OutputService outputService) {
+        return new RegistrationOutputRequestUseCaseImpl(outputService);
+    }
+
+    @Bean
+    public OutputService scriptBean39(TimeProvider timeProvider, Locker locker) {
+        return new OutputServiceImpl(timeProvider, locker);
+    }
+
+    @Bean
+    public OutputRequestTimeoutUseCase scriptBean40(OutputService outputService) {
+        return new OutputRequestTimeoutUseCaseImpl(outputService);
+    }
+
+    @Bean
+    public SendOutputUseCase scriptBean41(OutputService outputService) {
+        return new SendOutputUseCaseImpl(outputService);
     }
 
 }

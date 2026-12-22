@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="./style.scss">
     <script th:inline="javascript">
         const scriptId = /*[[${ id }]]*/ "";
-
+        const outputSessionId = /*[[${ outputSessionId }]]*/ "";
+        
         const messagesForExecuteScript = {
             message_1: /*[[#{ execute_script.message.1 }]]*/ "",
             message_2: /*[[#{ execute_script.message.2 }]]*/ "",
@@ -52,8 +53,14 @@
                                 </div>
                             </div>
                             <div class="l-col-shrink">
-                                <span v-if="output.autoHiding" class="s-pointer s-underline" @click="setOutputAutoHiding(false)" th:text="#{script.code.message.9}">auto hiding: on</span>
-                                <span v-if="!output.autoHiding" class="s-pointer s-underline" @click="setOutputAutoHiding(true)" th:text="#{script.code.message.10}">auto hiding: off</span>
+                                <!-- <span v-if="output.autoHiding" class="s-pointer s-underline" @click="setOutputAutoHiding(false)" th:text="#{script.code.message.9}">auto hiding: on</span>
+                                <span v-if="!output.autoHiding" class="s-pointer s-underline" @click="setOutputAutoHiding(true)" th:text="#{script.code.message.10}">auto hiding: off</span> -->
+
+                <img src="/public/img/unlock-svgrepo-com.svg" class="s-svg-icon s-pointer l-icon-bg" v-if="output.autoHiding" th:title="#{script.code.message.9}" @click="setOutputAutoHiding(false)"/>
+                <img src="/public/img/lock-svgrepo-com.svg" class="s-svg-icon s-pointer l-icon-bg" v-if="!output.autoHiding" th:title="#{script.code.message.10}" @click="setOutputAutoHiding(true)" />
+
+
+
                             </div>
                         </div>
                         <pre v-if="output.show">{{output.message}}</pre>

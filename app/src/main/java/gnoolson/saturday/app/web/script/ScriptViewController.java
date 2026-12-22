@@ -46,6 +46,7 @@ public class ScriptViewController {
     @GetMapping({"/{id}/code"})
     public String codePage(@PathVariable UUID id, Model model) {
         model.addAttribute("id", id);
+        model.addAttribute("outputSessionId", UUID.randomUUID().toString());
         return "script/code/index";
     }
 

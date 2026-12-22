@@ -2,13 +2,18 @@ package gnoolson.saturday.app.web.script;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import gnoolson.saturday.app.script.Dev;
+import gnoolson.saturday.app.utils.JSON;
 import gnoolson.saturday.app.web.dto.ValidationResultDto;
 import gnoolson.saturday.app.web.script.dto.*;
 import gnoolson.saturday.app.web.script.dto.validation.RowsValidator;
 import gnoolson.saturday.common.model.vo.PositiveNumber;
 import gnoolson.saturday.common.model.vo.ScriptId;
+import gnoolson.saturday.common.time.vo.TimeInMs;
+import gnoolson.saturday.dashboard.model.exception.NotAuthorized;
 import gnoolson.saturday.lua_script_executor.utils.LuaErrorUtil;
-import gnoolson.saturday.script.model.exception.TestDataException;
+import gnoolson.saturday.script.model.vo.OutputSessionId;
+import gnoolson.saturday.script.model.vo.OutputRequest;
+import gnoolson.saturday.script.model.exception.DevDataException;
 import gnoolson.saturday.script.model.vo.Code;
 import gnoolson.saturday.script.port.inbound.*;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +24,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.context.request.async.DeferredResult;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
@@ -49,6 +55,8 @@ public class ScriptApiController {
     private final IsScriptEnabledUseCase isScriptEnabledUseCase;
     private final SetDebugEnabledUseCase setDebugEnabledUseCase;
     private final IsDebugEnabledUseCase isDebugEnabledUseCase;
+    private final OutputRequestTimeoutUseCase outputRequestTimeoutUseCase;
+    private final RegistrationOutputRequestUseCase registrationOutputRequestUseCase;
 
     /*
      *
@@ -149,15 +157,14 @@ public class ScriptApiController {
     }
 
     @PreAuthorize("hasRole('SUPER')")
-    @PostMapping({"/dev"})
-    public ResponseEntity<Object> dev(@RequestBody JsonNode jsonObject) {
+    @PostMapping({"/{scriptId}/dev/{outputSessionId}"})
+    public ResponseEntity<Object> dev(@PathVariable UUID scriptId, @PathVariable UUID outputSessionId, @RequestBody JsonNode jsonObject) {
         try {
             Dev.RequestDto requestDto = DevRequestDtoMapper.toDomainDto(jsonObject);
-            Dev.ResponseDto responseDto = dev.execute(requestDto);
-            JsonNode response = DevRequestDtoMapper.toDto(responseDto);
+            TimeInMs executionTime = dev.execute(ScriptId.of(scriptId), OutputSessionId.of(outputSessionId), requestDto);
 
-            return ResponseEntity.ok(response);
-        } catch (TestDataException e) {
+            return ResponseEntity.ok(executionTime.getValue());
+        } catch (DevDataException e) {
             List<ValidationResultDto> collect = Collections.singletonList(new ValidationResultDto("mock_data_code_area", e.getMessage()));
             return ResponseEntity.badRequest().body(collect);
         } catch (Exception e) {
@@ -167,6 +174,29 @@ public class ScriptApiController {
             List<ValidationResultDto> collect = Collections.singletonList(new ValidationResultDto("code", LuaErrorUtil.getMessage(e)));
             return ResponseEntity.badRequest().body(collect);
         }
+    }
+
+    @GetMapping(value = "/{scriptId}/dev/{outputSessionId}", produces = "application/json")
+    public DeferredResult<ResponseEntity<?>> getOutput(@PathVariable UUID scriptId, @PathVariable UUID outputSessionId) throws NotAuthorized {
+
+        DeferredResult<ResponseEntity<?>> deferredResult = new DeferredResult<>(30_000L);
+
+        OutputRequest outputRequest = new OutputRequest() {
+            @Override
+            public boolean setResult(Object data) {
+                String json = JSON.toJSONString(data);
+                return deferredResult.setResult(ResponseEntity.ok(json));
+            }
+        };
+
+        deferredResult.onTimeout(() -> {
+            outputRequestTimeoutUseCase.execute(outputRequest.getId());
+            deferredResult.setErrorResult(ResponseEntity.noContent().build());
+        });
+
+        registrationOutputRequestUseCase.execute(ScriptId.of(scriptId), OutputSessionId.of(outputSessionId), outputRequest);
+
+        return deferredResult;
     }
 
     @PreAuthorize("hasRole('SUPER')")
