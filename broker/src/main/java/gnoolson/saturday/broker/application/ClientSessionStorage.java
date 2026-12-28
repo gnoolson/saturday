@@ -15,11 +15,11 @@ public class ClientSessionStorage {
     private final TimeProvider timeProvider;
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     public synchronized void add(String clientId, String username) {
-        clientSessions.add(new ClientSession(clientId,username, timeProvider.now().getValue()));
+        clientSessions.add(new ClientSession(clientId, username, timeProvider.now().getValue()));
     }
 
     public synchronized void clear() {

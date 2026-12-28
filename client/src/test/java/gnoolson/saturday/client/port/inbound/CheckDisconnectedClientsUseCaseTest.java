@@ -52,7 +52,8 @@ class CheckDisconnectedClientsUseCaseTest extends GeneralTest {
                     }
 
                     @Override
-                    public void publish(OutgoingMessage outgoingMessage) {}
+                    public void publish(OutgoingMessage outgoingMessage) {
+                    }
 
                     @Override
                     public boolean isSubscribed(TopicFilter topicFilter) {

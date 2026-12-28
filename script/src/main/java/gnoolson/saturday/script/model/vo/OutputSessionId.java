@@ -2,7 +2,6 @@ package gnoolson.saturday.script.model.vo;
 
 import gnoolson.saturday.common.model.vo.EmptyId;
 import gnoolson.saturday.common.model.vo.Id;
-import gnoolson.saturday.common.model.vo.ScriptId;
 import gnoolson.saturday.common.validator.ValueObjectValidator;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -46,4 +45,4 @@ public class OutputSessionId implements Id {
     public String getStringValue() {
         return "output_session_id:" + value.toString();
     }
-    }
+}

@@ -40,7 +40,7 @@ public class GetStringFunction extends ThreeArgFunction {
                 }
             }
 
-            if(zeroTerminatorPosition < length){
+            if (zeroTerminatorPosition < length) {
                 length = zeroTerminatorPosition;
             }
         }

@@ -1,7 +1,7 @@
 package gnoolson.saturday.client.application.eventlistener;
 
-import gnoolson.saturday.client.application.ClientSubscriptionUpdater;
 import gnoolson.saturday.client.application.ClientConnectedEventHandler;
+import gnoolson.saturday.client.application.ClientSubscriptionUpdater;
 import gnoolson.saturday.client.application.MarkConnected;
 import gnoolson.saturday.common.eventbus.Callback;
 import gnoolson.saturday.common.eventbus.EventBus;

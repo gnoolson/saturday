@@ -17,7 +17,7 @@ import java.util.Optional;
 class ClientDisconnectedEventHandlerTest {
 
     @Test
-    void general(){
+    void general() {
 
         Client client = new Client(
                 ClientId.random(),

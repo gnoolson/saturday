@@ -26,7 +26,7 @@ public class DashboardEntity implements Serializable {
     @Column(name = "id", nullable = false)
     private UUID id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id", nullable = false)
     private ProjectEntity project;
 
@@ -41,7 +41,7 @@ public class DashboardEntity implements Serializable {
     @Column(name = "html", nullable = false)
     private String html;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "script_id", nullable = false)
     private ScriptEntity script;
 

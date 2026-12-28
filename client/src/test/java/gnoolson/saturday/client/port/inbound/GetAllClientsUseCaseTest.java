@@ -2,7 +2,9 @@ package gnoolson.saturday.client.port.inbound;
 
 import gnoolson.saturday.client.ClientHelper;
 import gnoolson.saturday.client.GeneralTest;
-import gnoolson.saturday.client.application.*;
+import gnoolson.saturday.client.application.GetAllClientsUseCaseImpl;
+import gnoolson.saturday.client.application.MQTTClientManager;
+import gnoolson.saturday.client.application.MQTTClientManagerImpl;
 import gnoolson.saturday.client.model.entity.Client;
 import gnoolson.saturday.client.port.outbound.ClientRepositoryGateway;
 import gnoolson.saturday.client.port.outbound.CreateMQTTClientGateway;
@@ -16,7 +18,7 @@ import java.util.List;
 class GetAllClientsUseCaseTest extends GeneralTest {
 
     @Test
-    void general(){
+    void general() {
 
         Client client1 = ClientHelper.createClient1_p1();
         Client client2 = ClientHelper.createClient2_p1();

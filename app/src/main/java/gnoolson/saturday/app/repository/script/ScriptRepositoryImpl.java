@@ -34,13 +34,11 @@ public class ScriptRepositoryImpl implements ScriptRepositoryGateway {
         return scriptEntityOpt.map(ScriptMapper::toDomain);
     }
 
-
     @Override
     public List<Script> findAll() {
         Iterable<ScriptEntity> all = scriptJPARepository.findAll();
         return ScriptMapper.toDomain(all);
     }
-
 
     @Override
     public Optional<Script> find(ProjectId projectId, ScriptName name) {
@@ -48,35 +46,48 @@ public class ScriptRepositoryImpl implements ScriptRepositoryGateway {
         return scriptEntityOpt.map(ScriptMapper::toDomain);
     }
 
-
     @Override
     public Optional<Script> find(ProjectId projectId, ScriptId id) {
         Optional<ScriptEntity> scriptEntityOpt = scriptJPARepository.find(projectId.getValue(), id.getValue());
         return scriptEntityOpt.map(ScriptMapper::toDomain);
     }
 
-
     @Override
-    public List<ScriptId> findOwners(ScriptId scriptId) {
-        return scriptJPARepository.findOwners(scriptId.getValue().toString()).stream().map(ScriptId::of).collect(Collectors.toList());
+    public List<ScriptId> findByIncludedScriptId(ScriptId id) {
+        return scriptJPARepository.findByIncludedScriptId(id.getValue().toString()).stream().map(ScriptId::of).collect(Collectors.toList());
     }
-
 
     @Override
     public List<Script> findAllAutostartScripts() {
-        Iterable<ScriptEntity> all = scriptJPARepository.findAllAutostartScripts();
-        return ScriptMapper.toDomain(all);
+        Iterable<ScriptEntity> scripts = scriptJPARepository.findAllAutostartScripts();
+        return ScriptMapper.toDomain(scripts);
     }
 
+    @Override
+    public List<Script> findScriptsByErrorEventHandler(ScriptId id) {
+        Iterable<ScriptEntity> scripts = scriptJPARepository.findScriptsByErrorEventHandler(id.getValue());
+        return ScriptMapper.toDomain(scripts);
+    }
 
-    @CacheEvict(value = "script_find_by_id", key = "#script.id")
+    @Override
+    public List<Script> findScriptsByIncludedScript(ScriptId id) {
+        Iterable<ScriptEntity> scripts = scriptJPARepository.findScriptsByIncludedScriptId(id.getValue().toString());
+        return ScriptMapper.toDomain(scripts);
+    }
+
+    @Override
+    public List<Script> findScriptsByTextInCode(String text) {
+        Iterable<ScriptEntity> scripts = scriptJPARepository.findScriptsByTextInCode("%" + text + "%");
+        return ScriptMapper.toDomain(scripts);
+    }
+
+    @CacheEvict(value = "script_find_by_id", key = "#result")
     @Override
     public ScriptId save(Script script) {
         ScriptEntity scriptEntity = ScriptMapper.toJPA(script);
         scriptEntity = scriptJPARepository.save(scriptEntity);
         return ScriptId.of(scriptEntity.getId());
     }
-
 
     @Caching(evict = {
             @CacheEvict(value = "script_find_by_id", key = "#id"),

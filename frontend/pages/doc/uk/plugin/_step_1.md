@@ -15,7 +15,7 @@
     <dependency>
         <groupId>com.github.gnoolson</groupId>
         <artifactId>saturday-plugin-api</artifactId>
-        <version>2.1.1</version>
+        <version>5.0.0</version>
         <scope>provided</scope>
     </dependency>
 
@@ -36,7 +36,7 @@
     <dependency>
         <groupId>com.github.gnoolson</groupId>
         <artifactId>luaj-utils</artifactId>
-        <version>3.2.0</version>
+        <version>3.3.0</version>
         <scope>provided</scope>
     </dependency>
 
@@ -52,6 +52,30 @@
 
 <build>
     <finalName>my-cache-plugin</finalName>
+
+    <plugins>
+
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <version>3.5.0</version>
+
+            <executions>
+                <execution>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>shade</goal>
+                    </goals>
+
+                    <configuration>
+                        <createDependencyReducedPom>false</createDependencyReducedPom>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+
+    </plugins>
+
 </build>
 ```
 

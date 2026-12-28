@@ -41,7 +41,7 @@ public class ScriptUpdatedEventListener implements Callback<ScriptUpdatedEvent> 
     public void exec(ScriptUpdatedEvent event) {
 
         try (Locker.LockHandle ignore = locker.lockIds(LockId.of(event.getScriptId()))) {
-            List<ScriptId> scripts = scriptRepositoryGateway.findOwners(event.getScriptId());
+            List<ScriptId> scripts = scriptRepositoryGateway.findByIncludedScriptId(event.getScriptId());
             String[] keys = createKeysForLock(scripts);
 
             try (Locker.LockHandle ignore2 = locker.lockIds(keys)) {

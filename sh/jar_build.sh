@@ -109,7 +109,8 @@ for plugin in \
     now \
     timer \
     serial \
-    event-bus
+    event-bus \
+    command-bus
 do
     copy_plugin "$plugin" "../saturday-plugins/$plugin" "$RELEASE_FOLDER/plugins/$plugin"
 done

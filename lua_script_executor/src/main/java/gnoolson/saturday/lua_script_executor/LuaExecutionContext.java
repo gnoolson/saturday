@@ -5,7 +5,8 @@ public final class LuaExecutionContext {
 
     private static final ThreadLocal<String> ACTIVE_SCRIPT_ID = new ThreadLocal<>();
 
-    private LuaExecutionContext() {}
+    private LuaExecutionContext() {
+    }
 
     public static void enter(String scriptId) {
         ACTIVE_SCRIPT_ID.set(scriptId);

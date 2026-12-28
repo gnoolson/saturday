@@ -15,7 +15,7 @@ import gnoolson.saturday.internal_lua_libs.open_dashboard.OpenDashboardsProvider
 import gnoolson.saturday.lua_script_executor.lib.Functionality;
 import gnoolson.saturday.script.model.entity.Script;
 import gnoolson.saturday.script.model.exception.ScriptNotFoundException;
-import gnoolson.saturday.script.model.vo.DefaultField;
+import gnoolson.saturday.script.model.vo.ArgsField;
 import gnoolson.saturday.script.port.outbound.AutostartScriptLauncherGateway;
 import gnoolson.saturday.script.port.outbound.ScriptRepositoryGateway;
 import lombok.extern.log4j.Log4j2;
@@ -80,9 +80,9 @@ public class AutostartScriptLauncherGatewayImpl extends CommonScriptLauncher imp
 
             Args args = (Args) find(functionalities, gnoolson.saturday.internal_lua_libs.args.Id.VALUE);
             Map<String, Object> argsData = new HashMap<>();
-            argsData.put(DefaultField.SOURCE, "AUTOSTART");
-            argsData.put(DefaultField.SCRIPT_ID, scriptId.getValue().toString());
-            argsData.put(DefaultField.PROJECT_ID, script.getProjectId().getValue().toString());
+            argsData.put(ArgsField.SOURCE, "AUTOSTART");
+            argsData.put(ArgsField.SCRIPT_ID, scriptId.getValue().toString());
+            argsData.put(ArgsField.PROJECT_ID, script.getProjectId().getValue().toString());
             argsData.put("scriptWasEnabled", scriptWasEnabled);
 
             args.setup(argsData);

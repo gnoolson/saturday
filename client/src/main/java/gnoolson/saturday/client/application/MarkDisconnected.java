@@ -31,13 +31,13 @@ public class MarkDisconnected {
             log.debug("Client disconnected \"{}\"", clientId.getValue());
 
         try (Locker.LockHandle ignore = locker.lockIds(LockId.of(clientId))) {
+            Optional<Client> clientOpt = clientRepositoryGateway.find(clientId);
+            if (!clientOpt.isPresent()) {
+                log.debug("Client \"{}\" was not found. Maybe it was deleted.", clientId.getValue().toString());
+                return;
+            }
+            Client client = clientOpt.get();
             transactionStarter.doIt(() -> {
-                Optional<Client> clientOpt = clientRepositoryGateway.find(clientId);
-                if (!clientOpt.isPresent()) {
-                    log.debug("Client \"{}\" was not found. Maybe it was deleted.", clientId.getValue().toString());
-                    return;
-                }
-                Client client = clientOpt.get();
                 client.markDisconnected(timeProvider.now());
                 client.eraseConnectionError();
                 clientRepositoryGateway.save(client);

@@ -11,9 +11,9 @@ public interface GetUsersUseCase {
     List<UserDto> execute();
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     @Getter
     @RequiredArgsConstructor
     class UserDto {

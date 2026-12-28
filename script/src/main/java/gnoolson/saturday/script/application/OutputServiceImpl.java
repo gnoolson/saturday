@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-public class OutputServiceImpl implements OutputService{
+public class OutputServiceImpl implements OutputService {
 
     private final Cache<OutputSessionId, OutputSession> cache;
     private final TimeProvider timeProvider;
@@ -63,9 +63,9 @@ public class OutputServiceImpl implements OutputService{
     }
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     private static List<OutputSession> sessions(Cache<OutputSessionId, OutputSession> cache) {
         Set<OutputSessionId> ids = cache.getIds();
         List<OutputSession> result = new ArrayList<>();

@@ -126,7 +126,7 @@ public class WebEndpointImpl implements WebEndpoint {
                 <td th:text="${key}">Key</td>
             </tr>
             <tr th:if="${keys.isEmpty()}">
-                <td colspan="4" class="s-align-center">Nothing to display</td>
+                <td class="s-align-center">Nothing to display</td>
             </tr>
             </tbody>
         </table>

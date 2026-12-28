@@ -1,7 +1,6 @@
 package gnoolson.saturday.dashboard.model.entity;
 
 import gnoolson.saturday.common.model.vo.*;
-import gnoolson.saturday.common.model.vo.Access;
 import gnoolson.saturday.common.validator.DomainModelValidator;
 import gnoolson.saturday.dashboard.model.vo.Html;
 import lombok.EqualsAndHashCode;

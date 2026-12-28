@@ -54,10 +54,11 @@ public class ImportScriptsUseCaseImpl implements ImportScriptsUseCase {
                 scriptDto.getErrorEventHandler()
         );
 
+        scriptRepositoryGateway.save(script);
+
         transactionStarter.doAfterTransactionCommit(() -> {
             eventBus.emit(new ScriptUpdatedEvent(script.getId()));
         });
-        scriptRepositoryGateway.save(script);
     }
 
     private void checkName(ProjectId projectId, ScriptName name) {
@@ -74,7 +75,7 @@ public class ImportScriptsUseCaseImpl implements ImportScriptsUseCase {
         return scriptRepositoryGateway.find(id).isPresent();
     }
 
-    private Code base64ToCode(Base64 base64){
+    private Code base64ToCode(Base64 base64) {
         byte[] bytes = java.util.Base64.getDecoder().decode(base64.getValue());
         return Code.of(new String(bytes, StandardCharsets.UTF_8));
     }

@@ -27,7 +27,7 @@ public class ClientDisconnectedEventHandler {
     public void execute(ClientId clientId) {
         Optional<Client> clientOpt = clientRepositoryGateway.find(clientId);
         if (!clientOpt.isPresent()) {
-            if(log.isDebugEnabled())
+            if (log.isDebugEnabled())
                 log.debug("Client \"{}\" was not found. Maybe it was deleted.", clientId.getValue().toString());
 
             return;

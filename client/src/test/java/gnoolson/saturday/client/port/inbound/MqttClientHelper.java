@@ -10,7 +10,7 @@ import java.util.List;
 
 public class MqttClientHelper {
 
-    public static MqttClient createConnected(){
+    public static MqttClient createConnected() {
         return new MqttClient() {
             @Override
             public void connect() throws Exception {
@@ -49,7 +49,7 @@ public class MqttClientHelper {
         };
     }
 
-    public static MqttClient createDisconnected(){
+    public static MqttClient createDisconnected() {
         return new MqttClient() {
             @Override
             public void connect() throws Exception {

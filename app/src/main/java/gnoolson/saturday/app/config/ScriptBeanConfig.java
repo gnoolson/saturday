@@ -355,4 +355,16 @@ public class ScriptBeanConfig {
         return new SendOutputUseCaseImpl(outputService);
     }
 
+    @Bean
+    public GetScriptReferencesUseCase scriptBean42(ScriptRepositoryGateway scriptRepositoryGateway,
+                                                   DashboardRepositoryGateway dashboardRepositoryGateway,
+                                                   gnoolson.saturday.script.port.outbound.ClientRepositoryGateway clientRepositoryGateway,
+                                                   SubscriptionRepositoryGateway subscriptionRepositoryGateway,
+                                                   ScheduleRepositoryGateway scheduleRepositoryGateway
+    ) {
+
+        return new GetScriptReferencesUseCaseImpl(scriptRepositoryGateway, dashboardRepositoryGateway, clientRepositoryGateway, subscriptionRepositoryGateway, scheduleRepositoryGateway);
+    }
+
+
 }

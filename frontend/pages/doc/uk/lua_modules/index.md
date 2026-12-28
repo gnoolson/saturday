@@ -30,6 +30,8 @@
 [timer](/plugin/timer/doc)  
 [locker](/plugin/locker/doc)
 [serial](/plugin/serial/doc)
+[event_bus](/plugin/event_bus/doc)
+[command_bus (plugin)](/plugin/command_bus/doc)
 
 ---
 

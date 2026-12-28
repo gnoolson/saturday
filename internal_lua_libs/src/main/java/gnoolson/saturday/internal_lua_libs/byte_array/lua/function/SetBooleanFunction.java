@@ -17,7 +17,7 @@ public class SetBooleanFunction extends ThreeArgFunction {
 
         ByteBuffer byteBuffer = ByteBuffer.wrap(byteArrayLuaTable.getBytes());
         byteBuffer.position(position);
-        byteBuffer.put(flag? (byte)1: 0);
+        byteBuffer.put(flag ? (byte) 1 : 0);
 
         return LuaValue.ONE;
     }

@@ -47,18 +47,18 @@ public class ScriptControlUseCaseImpl implements ScriptControlUseCase {
                 } else {
                     script.disable();
                 }
+                scriptRepositoryGateway.save(script);
 
                 transactionStarter.doAfterTransactionCommit(() -> {
                     eventBus.emit(new ScriptUpdatedEvent(script.getId()));
 
                     if (flag && script.isAutostart()) {
-                        executor.submit(()->{
+                        executor.submit(() -> {
                             autostartScriptLauncherGateway.execute(id, true);
                         });
-                    };
+                    }
+                    ;
                 });
-
-                scriptRepositoryGateway.save(script);
             });
         }
     }

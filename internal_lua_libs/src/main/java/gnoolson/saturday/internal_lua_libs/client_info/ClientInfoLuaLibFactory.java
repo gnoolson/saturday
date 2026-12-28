@@ -1,9 +1,9 @@
 package gnoolson.saturday.internal_lua_libs.client_info;
 
 import gnoolson.saturday.internal_lua_libs.client_info.lua.ClientLuaModule;
-import gnoolson.saturday.lua_script_executor.lib.SafeLuaCallbackExecutor;
 import gnoolson.saturday.lua_script_executor.lib.LuaLib;
 import gnoolson.saturday.lua_script_executor.lib.LuaLibFactory;
+import gnoolson.saturday.lua_script_executor.lib.SafeLuaCallbackExecutor;
 
 public class ClientInfoLuaLibFactory implements LuaLibFactory {
 

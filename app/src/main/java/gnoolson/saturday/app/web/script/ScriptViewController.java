@@ -71,4 +71,11 @@ public class ScriptViewController {
         return "script/log/index";
     }
 
+    @GetMapping({"/{id}/references"})
+    public String usingScriptPage(@PathVariable UUID id, Model model) {
+        model.addAttribute("id", id);
+
+        return "script/references/index";
+    }
+
 }

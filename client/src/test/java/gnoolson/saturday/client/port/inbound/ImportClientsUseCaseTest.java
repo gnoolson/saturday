@@ -21,8 +21,8 @@ class ImportClientsUseCaseTest {
 
         importClientsUseCase.execute(Arrays.asList(client1, client2));
 
-        Mockito.verify(clientRepositoryGateway).save(Mockito.argThat(client-> client.getId().equals(client1.getId())));
-        Mockito.verify(clientRepositoryGateway).save(Mockito.argThat(client-> client.getId().equals(client2.getId())));
+        Mockito.verify(clientRepositoryGateway).save(Mockito.argThat(client -> client.getId().equals(client1.getId())));
+        Mockito.verify(clientRepositoryGateway).save(Mockito.argThat(client -> client.getId().equals(client2.getId())));
     }
 
 }

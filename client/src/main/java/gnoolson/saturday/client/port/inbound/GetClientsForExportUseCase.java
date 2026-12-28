@@ -15,9 +15,9 @@ public interface GetClientsForExportUseCase {
     List<ClientDto> execute(Set<ProjectId> projectIdSet);
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     @Getter
     @RequiredArgsConstructor
     class ClientDto {

@@ -10,12 +10,13 @@ import gnoolson.saturday.common.transaction.TransactionStarter;
 import gnoolson.saturday.script.model.entity.Script;
 import gnoolson.saturday.script.model.entity.ScriptError;
 import gnoolson.saturday.script.model.exception.ScriptNotFoundException;
-import gnoolson.saturday.script.model.vo.DefaultField;
+import gnoolson.saturday.script.model.vo.ArgsField;
 import gnoolson.saturday.script.model.vo.ReasonOfError;
 import gnoolson.saturday.script.model.vo.Stack;
 import gnoolson.saturday.script.port.outbound.ScriptErrorRepositoryGateway;
 import gnoolson.saturday.script.port.outbound.ScriptRepositoryGateway;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
 import java.util.HashMap;
@@ -24,6 +25,7 @@ import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+@Log4j2
 @RequiredArgsConstructor
 public class ScriptErrorHandlerImpl implements ScriptErrorHandler {
 
@@ -92,7 +94,7 @@ public class ScriptErrorHandlerImpl implements ScriptErrorHandler {
         Script handlerScript = handlerScriptOpt.get();
 
         Map<String, Object> args = new HashMap<>();
-        args.put(DefaultField.SOURCE, "SCRIPT_ERROR");
+        args.put(ArgsField.SOURCE, "SCRIPT_ERROR");
         args.put("sourceScriptId", script.getId().getValue().toString());
         args.put("numberOfErrors", numberOfErrors.getValue());
         args.put("maxNumberOfErrorsAllowed", maxNumberOfErrorsAllowed.getValue());
@@ -100,7 +102,11 @@ public class ScriptErrorHandlerImpl implements ScriptErrorHandler {
         args.put("stack", stack.getValue());
 
         executorService.execute(() -> {
-            scriptLauncher.execute(handlerScript.getId(), args);
+            try {
+                scriptLauncher.execute(handlerScript.getId(), args);
+            } catch (Exception e) {
+                log.warn("Exception", e);
+            }
         });
     }
 

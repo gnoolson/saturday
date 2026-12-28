@@ -54,11 +54,12 @@ public class CreateSubscriptionUseCaseImpl implements CreateSubscriptionUseCase 
             AtomicReference<SubscriptionId> result = new AtomicReference<>();
 
             transactionStarter.doIt(() -> {
-                SubscriptionId id = subscriptionRepositoryGateway.save(subscription);
-                result.set(id);
                 transactionStarter.doAfterTransactionCommit(() -> {
                     localEventBus.emit(new ClientSubscriptionUpdated(projectId, subscriptionDto.getClientId()));
                 });
+
+                SubscriptionId id = subscriptionRepositoryGateway.save(subscription);
+                result.set(id);
             });
 
             return result.get();

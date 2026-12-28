@@ -1,6 +1,8 @@
 package gnoolson.saturday.lua_script_executor;
 
-import org.luaj.vm2.*;
+import org.luaj.vm2.LuaFunction;
+import org.luaj.vm2.LuaValue;
+import org.luaj.vm2.Varargs;
 
 public interface SafeLuaCallbackExecutorGateway {
 

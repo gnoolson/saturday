@@ -11,9 +11,9 @@ public class OutputResponse {
     private final String value;
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     public OutputResponse(String value) {
         ValueObjectValidator.checkNotNull(value, "value"); // +
         this.value = value;

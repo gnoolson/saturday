@@ -29,12 +29,12 @@ public class DeleteProjectUseCaseImpl implements DeleteProjectUseCase {
     public boolean execute(ProjectId id) {
         try (Locker.LockHandle ignore = locker.lockIds(LockId.of(id))) {
             transactionStarter.doIt(() -> {
+                projectRepositoryGateway.find(id).orElseThrow(() -> new ProjectNotFoundException(id));
+                projectRepositoryGateway.delete(id);
+
                 transactionStarter.doAfterTransactionCommit(() -> {
                     localEventBus.emit(new ProjectDeletedEvent(id));
                 });
-
-                projectRepositoryGateway.find(id).orElseThrow(() -> new ProjectNotFoundException(id));
-                projectRepositoryGateway.delete(id);
             });
 
             return true;

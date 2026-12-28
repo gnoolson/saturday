@@ -28,7 +28,7 @@ public class ScriptEntity implements Serializable {
     @Column(name = "id", nullable = false, columnDefinition = "VARCHAR(36)")
     private UUID id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id", nullable = false)
     private ProjectEntity project;
 

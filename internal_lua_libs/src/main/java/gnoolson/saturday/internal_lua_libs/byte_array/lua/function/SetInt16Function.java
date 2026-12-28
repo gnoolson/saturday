@@ -4,7 +4,6 @@ import gnoolson.luaj_utils.LuaArgUtils;
 import gnoolson.saturday.internal_lua_libs.byte_array.lua.ByteArrayLuaTable;
 import lombok.RequiredArgsConstructor;
 import org.luaj.vm2.LuaNumber;
-import org.luaj.vm2.LuaUserdata;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.ThreeArgFunction;
 

@@ -1,6 +1,6 @@
 <template>
 
-    <form class="pure-form pure-form-aligned">
+    <form class="pure-form pure-form-aligned pr-2">
         <div class="pure-control-group">
             <div class="s-input-with-icon">
                 <img src="/public/img/funnel-sort-svgrepo-com.svg" class="s-svg-icon" title="filter" />
@@ -8,7 +8,7 @@
                     <option :value="ALL_PROJECTS">{{ defaultValueLabel }}</option>
                     <option v-for="project in projects" :value="project.id">{{ project.name }}</option>
                 </select>
-                <img src="/public/img/close-circle-svgrepo-com.svg" class="s-svg-icon mr-2 s-pointer" v-if="selectedProjectId != ALL_PROJECTS" @click="reset" title="clear" />
+                <img src="/public/img/close-circle-svgrepo-com.svg" class="s-svg-icon s-pointer" v-if="selectedProjectId != ALL_PROJECTS" @click="reset" title="clear" />
             </div>
         </div>
     </form>

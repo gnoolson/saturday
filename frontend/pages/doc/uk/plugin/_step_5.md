@@ -4,7 +4,11 @@
 
 Ці фабрики повинні повертати екземпляри `Functionality` та `LuaModule`. Вони викликаються під час запуску сценарію.
 
-Якщо для сценарію ввімкнене кешування, метод `getInstance()` класу `LuaModuleFactory` буде викликаний лише один раз - під час першого запуску сценарію.
+Якщо для сценарію ввімкнене кешування, метод `getInstance(String scriptId, SafeLuaCallbackExecutor safeLuaCallbackExecutor)` класу `LuaModuleFactory` буде викликаний лише один раз - під час першого запуску сценарію.
+
+`String scriptId` - Id конкретного сценарію.
+
+`SafeLuaCallbackExecutor safeLuaCallbackExecutor` - для безпечного виконання функцій зворотного виклику (в іншому потоці).
 
 ```java
 public class FunctionalityFactoryImpl implements FunctionalityFactory {
@@ -25,7 +29,7 @@ public class FunctionalityFactoryImpl implements FunctionalityFactory {
 public class LuaModuleFactoryImpl implements LuaModuleFactory {
 
     @Override
-    public LuaModule getInstance() {
+    public LuaModule getInstance(String scriptId, SafeLuaCallbackExecutor safeLuaCallbackExecutor) {
         return new MyCacheLuaModule();
     }
 

@@ -1,9 +1,9 @@
 package gnoolson.saturday.internal_lua_libs.byte_array;
 
 import gnoolson.saturday.internal_lua_libs.byte_array.lua.ByteArrayLuaTable;
-import gnoolson.saturday.lua_script_executor.lib.SafeLuaCallbackExecutor;
 import gnoolson.saturday.lua_script_executor.lib.LuaLib;
 import gnoolson.saturday.lua_script_executor.lib.LuaLibFactory;
+import gnoolson.saturday.lua_script_executor.lib.SafeLuaCallbackExecutor;
 
 public class PayloadConverterLuaLibFactory implements LuaLibFactory {
 

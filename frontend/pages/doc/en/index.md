@@ -44,7 +44,8 @@
 - [timer (plugin)](/plugin/timer/doc)
 - [locker (plugin)](/plugin/locker/doc)
 - [serial (plugin)](/plugin/serial/doc)
-- [event_bus (plugin)](/plugin/event-bus/doc)
+- [event_bus (plugin)](/plugin/event_bus/doc)
+- [command_bus (plugin)](/plugin/command_bus/doc)
 
 [Dashboard](/doc/dashboard)
 - [Description](/doc/dashboard#main)

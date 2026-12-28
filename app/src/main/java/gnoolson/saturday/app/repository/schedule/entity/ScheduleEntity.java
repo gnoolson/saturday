@@ -24,7 +24,7 @@ public class ScheduleEntity {
     @Column(name = "id", nullable = false)
     private UUID id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id", nullable = false)
     private ProjectEntity project;
 
@@ -40,7 +40,7 @@ public class ScheduleEntity {
     @Column(name = "enabled", nullable = false)
     private boolean enabled;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "script_id", nullable = false)
     private ScriptEntity script;
 

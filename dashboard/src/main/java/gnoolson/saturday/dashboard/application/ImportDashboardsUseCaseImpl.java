@@ -65,7 +65,7 @@ public class ImportDashboardsUseCaseImpl implements ImportDashboardsUseCase {
             throw new RuntimeException(String.format("Dashboard \"%s\" already exists", id.getValue().toString())); // +
     }
 
-    private Html base64ToHtml(Base64 base64){
+    private Html base64ToHtml(Base64 base64) {
         byte[] decode = java.util.Base64.getDecoder().decode(base64.getValue());
         return Html.of(new String(decode, StandardCharsets.UTF_8));
     }

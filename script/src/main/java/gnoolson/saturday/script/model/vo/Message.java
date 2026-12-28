@@ -18,9 +18,9 @@ public class Message {
     private final boolean retained;
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     public Message(Topic topic, Payload payload, QoS qos, boolean retained) {
         DomainModelValidator.checkNotNull(topic, "Topic");
         DomainModelValidator.checkNotNull(payload, "Payload");

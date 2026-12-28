@@ -47,10 +47,11 @@ public class UpdateScriptUseCaseImpl implements UpdateScriptUseCase {
                     scriptDto.getErrorEventHandler());
 
             transactionStarter.doIt(() -> {
+                scriptRepositoryGateway.save(script);
+
                 transactionStarter.doAfterTransactionCommit(() -> {
                     eventBus.emit(new ScriptUpdatedEvent(script.getId()));
                 });
-                scriptRepositoryGateway.save(script);
             });
         }
     }

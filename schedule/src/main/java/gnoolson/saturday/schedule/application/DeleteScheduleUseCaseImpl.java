@@ -29,12 +29,12 @@ public class DeleteScheduleUseCaseImpl implements DeleteScheduleUseCase {
     public boolean execute(ScheduleId id) {
         try (Locker.LockHandle ignore = locker.lockIds(LockId.of(id))) {
             transactionStarter.doIt(() -> {
+                scheduleRepositoryGateway.find(id).orElseThrow(() -> new ScheduleNotFoundException(id));
+                scheduleRepositoryGateway.delete(id);
+
                 transactionStarter.doAfterTransactionCommit(() -> {
                     eventBus.emit(new ScheduleUpdatedEvent(id));
                 });
-
-                scheduleRepositoryGateway.find(id).orElseThrow(() -> new ScheduleNotFoundException(id));
-                scheduleRepositoryGateway.delete(id);
             });
 
             return true;

@@ -1,10 +1,11 @@
 package gnoolson.saturday.internal_lua_libs.byte_array.lua.function;
 
 import gnoolson.luaj_utils.LuaArgUtils;
-import java.util.Base64;
 import gnoolson.saturday.internal_lua_libs.byte_array.lua.ByteArrayLuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.OneArgFunction;
+
+import java.util.Base64;
 
 public class ToBase64StringFunction extends OneArgFunction {
 

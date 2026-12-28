@@ -17,4 +17,7 @@ public interface ScheduleJPARepository extends CrudRepository<ScheduleEntity, UU
     @Query("from Schedule s where s.name = :name and s.project.id = :project_id")
     Optional<ScheduleEntity> find(@Param("project_id") UUID project_id, @Param("name") String name);
 
+    @Query("from Schedule s where s.script.id = :id")
+    List<ScheduleEntity> findSchedulesByScriptHandler(@Param("id") UUID scriptId);
+
 }

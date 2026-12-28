@@ -78,7 +78,7 @@
                         <div class="s-panel-actions">
 
                             <div class="pure-g">
-                                <div class="pure-u-1-4 s-align-left">
+                                <div class="s-col-shrink">
                                     <button th:text="#{script.all.message.11}" :disabled="isEnableButtonDisabled(script)" class="pure-button ml-1 mt-1" v-if="isEnableButtonAvailable(script)" @click="control(script, true)">
                                         Enable
                                     </button>
@@ -87,8 +87,11 @@
                                         Disable
                                     </button>
                                 </div>
-                                <div class="pure-u-3-4">
-                                    <button th:text="#{script.all.message.13}" @click="goToErrorsPage(script)" :disabled="!hasErrors(script)" class="pure-button mt-1 s-button-error">
+                                <div class="s-col-grow">
+
+                                    <button @click="goToScriptReferencesPage(script)" class="pure-button ml-1 mt-1" type="button" th:text="#{script.all.message.18}">Using</button>
+
+                                    <button th:text="#{script.all.message.13}" @click="goToErrorsPage(script)" :disabled="!hasErrors(script)" class="pure-button mt-1 ml-1 s-button-error">
                                         Errors
                                     </button>
 

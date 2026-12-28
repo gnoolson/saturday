@@ -18,9 +18,9 @@ public interface GetAllClientsUseCase {
     List<ClientDto> execute();
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     enum ConnectionStatus {
         CONNECTION,
         CONNECTED,

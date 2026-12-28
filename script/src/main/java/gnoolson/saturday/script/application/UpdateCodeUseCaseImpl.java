@@ -37,10 +37,11 @@ public class UpdateCodeUseCaseImpl implements UpdateCodeUseCase {
             script.update(code, includedScripts);
 
             transactionStarter.doIt(() -> {
+                scriptRepositoryGateway.save(script);
+
                 transactionStarter.doAfterTransactionCommit(() -> {
                     eventBus.emit(new ScriptUpdatedEvent(script.getId()));
                 });
-                scriptRepositoryGateway.save(script);
             });
         }
     }

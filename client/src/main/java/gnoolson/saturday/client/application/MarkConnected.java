@@ -30,8 +30,9 @@ public class MarkConnected {
             log.debug("Client connected \"{}\"", clientId.getValue());
 
         try (Locker.LockHandle ignore = locker.lockIds(LockId.of(clientId))) {
+            Client client = clientRepositoryGateway.find(clientId).orElseThrow(() -> new ClientNotFountException(clientId));
+
             transactionStarter.doIt(() -> {
-                Client client = clientRepositoryGateway.find(clientId).orElseThrow(() -> new ClientNotFountException(clientId));
                 client.markConnected(timeProvider.now());
                 client.eraseConnectionError();
                 clientRepositoryGateway.save(client);

@@ -7,9 +7,9 @@ public interface GetSaturdayTopUseCase {
     Html execute();
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     interface HtmlProvider {
         Html execute();
     }

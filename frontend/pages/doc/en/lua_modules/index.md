@@ -30,6 +30,8 @@
 [timer](/plugin/timer/doc)  
 [locker](/plugin/locker/doc)
 [serial](/plugin/serial/doc)
+[event_bus](/plugin/event_bus/doc)
+[command_bus (plugin)](/plugin/command_bus/doc)
 
 ---
 
@@ -42,7 +44,7 @@ The `Args` service is used to retrieve arguments passed into a script.
 Every script receives a standard set of arguments: project ID, script ID, trigger source, and additional metadata.
 
 Custom arguments can be passed in the following cases:
-- when launching a script using the [timer](/doc/lua_modules#timer) module;
+- when launching a script using the [timer](/plugin/timer/doc), [event_bus](/plugin/event_bus/doc);
 - when launching a script from a plugin.
 
 ## Example
@@ -96,7 +98,7 @@ Output.print(Args.projectId, Args.scriptId, Args.source, Args.scriptWasEnabled)
 --[[
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- project ID (string)
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- script ID (string)
-AUTOSTART                           -- trigger source (string)
+AUTOSTART,                           -- trigger source (string)
 true | false                        -- after enabling the script
 ]]
 ```
@@ -165,7 +167,7 @@ DEV                                 -- trigger source (string). Value can be ove
 ### Script triggered by a Lua library (using Timer as an example)
 
 ```lua
-Output.print(Args.projectId, Args.scriptId, Args.source, Args.luaLib)
+Output.print(Args.projectId, Args.scriptId, Args.source, Args.luaLibId)
 --[[
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- project ID (string)
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- script ID (string)

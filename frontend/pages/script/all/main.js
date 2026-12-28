@@ -12,7 +12,7 @@ const app = {
     components: {
         "s-name-filter": NameFilter,
         "s-project-filter": ProjectFilter,
-        "s-copy-id" : CopyId,
+        "s-copy-id": CopyId,
         "s-footer": Footer
     },
     mounted() {
@@ -57,6 +57,9 @@ const app = {
         },
         goToCodePage(script) {
             window.location.href = "/script/" + script.id + "/code";
+        },
+        goToScriptReferencesPage(script) {
+            window.location.href = "/script/" + script.id + "/references";
         },
         loadProjects() {
             ProjectRestApi.getAll((data) => {

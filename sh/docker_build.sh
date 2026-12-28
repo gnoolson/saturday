@@ -148,7 +148,8 @@ for plugin in \
     now \
     timer \
     serial \
-    event-bus
+    event-bus \
+    command-bus
 do
     copy_plugin "$plugin" "../saturday-plugins/$plugin" "$TEMP_FOLDER_SATURDAY/defaults/plugins/$plugin"
 done

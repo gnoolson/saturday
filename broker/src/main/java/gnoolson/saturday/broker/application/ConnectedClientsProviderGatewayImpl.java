@@ -15,9 +15,9 @@ public class ConnectedClientsProviderGatewayImpl implements ConnectedClientsProv
     private final ClientSessionStorage clientSessionStorage;
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     @Override
     public List<ConnectedClientsProviderGateway.ClientDto> execute() {
         return clientSessionStorage.getAll().stream().map(clientSession -> new ConnectedClientsProviderGateway.ClientDto(
@@ -26,5 +26,5 @@ public class ConnectedClientsProviderGatewayImpl implements ConnectedClientsProv
                 TimeInMs.of(clientSession.getConnected())
         )).collect(Collectors.toList());
     }
-    
+
 }

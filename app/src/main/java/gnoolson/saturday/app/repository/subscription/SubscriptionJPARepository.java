@@ -17,4 +17,7 @@ public interface SubscriptionJPARepository extends CrudRepository<SubscriptionEn
     @Query("from Subscription s where s.client.id = :clientId and topicFilter = :topicFilter")
     Optional<SubscriptionEntity> find(@Param("clientId") UUID clientId, @Param("topicFilter") String topicFilter);
 
+    @Query("from Subscription s where s.script.id = :id")
+    List<SubscriptionEntity> findSubscriptionsByScriptHandler(@Param("id") UUID scriptId);
+
 }

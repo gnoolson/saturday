@@ -10,9 +10,9 @@ public class OutputRequestTimeoutUseCaseImpl implements OutputRequestTimeoutUseC
     private final OutputService outputService;
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     @Override
     public void execute(OutputRequestId id) {
         outputService.timeout(id);

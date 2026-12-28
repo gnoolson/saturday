@@ -10,7 +10,7 @@ import java.util.Optional;
 
 public interface ScriptRepositoryGateway {
 
-    Optional<Script> find(ScriptId scriptId);
+    Optional<Script> find(ScriptId id);
 
     ScriptId save(Script script);
 
@@ -20,10 +20,16 @@ public interface ScriptRepositoryGateway {
 
     Optional<Script> find(ProjectId projectId, ScriptId id);
 
-    void delete(ScriptId scriptId);
+    void delete(ScriptId id);
 
-    List<ScriptId> findOwners(ScriptId scriptId);
+    List<ScriptId> findByIncludedScriptId(ScriptId id);
 
     List<Script> findAllAutostartScripts();
+
+    List<Script> findScriptsByErrorEventHandler(ScriptId id);
+
+    List<Script> findScriptsByIncludedScript(ScriptId id);
+
+    List<Script> findScriptsByTextInCode(String text);
 
 }

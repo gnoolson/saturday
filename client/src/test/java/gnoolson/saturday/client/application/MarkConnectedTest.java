@@ -15,7 +15,7 @@ import java.util.Optional;
 class MarkConnectedTest extends GeneralTest {
 
     @Test
-    void general(){
+    void general() {
         Client client1P1 = ClientHelper.createClient1_p1();
         ClientRepositoryGateway clientRepositoryGateway = Mockito.mock(ClientRepositoryGateway.class);
         Mockito.when(clientRepositoryGateway.find(client1P1.getId())).thenReturn(Optional.of(client1P1));
@@ -36,7 +36,7 @@ class MarkConnectedTest extends GeneralTest {
 
         Assertions.assertEquals(TimeInMs.of(999), client1P1.getConnectedAt());
 
-        Mockito.verify(clientRepositoryGateway).save(Mockito.argThat(client->{
+        Mockito.verify(clientRepositoryGateway).save(Mockito.argThat(client -> {
             return client.getId().equals(client1P1.getId());
         }));
     }

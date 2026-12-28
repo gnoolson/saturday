@@ -132,7 +132,7 @@ public class Cache<I extends Id, V> {
             public void run() {
                 try {
                     removeOld();
-                }catch (Exception e){
+                } catch (Exception e) {
                     log.warn("Exception", e);
                 }
             }

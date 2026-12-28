@@ -49,10 +49,10 @@ public class ClientHelper {
     public static final ClientName CLIENT_NAME_4_3 = ClientName.random();
 
     /*
-    *
-    *
-    * */
-    public static Client createClient1_p1(){
+     *
+     *
+     * */
+    public static Client createClient1_p1() {
         return new Client(
                 CLIENT_ID_1_1,
                 PROJECT_ID_1,
@@ -69,7 +69,7 @@ public class ClientHelper {
         );
     }
 
-    public static Client createClient2_p1(){
+    public static Client createClient2_p1() {
         return new Client(
                 CLIENT_ID_2_1,
                 PROJECT_ID_1,
@@ -86,7 +86,7 @@ public class ClientHelper {
         );
     }
 
-    public static Client createClient3_p1(){
+    public static Client createClient3_p1() {
         return new Client(
                 CLIENT_ID_3_1,
                 PROJECT_ID_1,
@@ -103,7 +103,7 @@ public class ClientHelper {
         );
     }
 
-    public static Client createClient4_p1(){
+    public static Client createClient4_p1() {
         return new Client(
                 CLIENT_ID_4_1,
                 PROJECT_ID_1,
@@ -121,8 +121,7 @@ public class ClientHelper {
     }
 
 
-
-    public static Client createClient1_p2(){
+    public static Client createClient1_p2() {
         return new Client(
                 CLIENT_ID_1_2,
                 PROJECT_ID_2,
@@ -139,7 +138,7 @@ public class ClientHelper {
         );
     }
 
-    public static Client createClient2_p2(){
+    public static Client createClient2_p2() {
         return new Client(
                 CLIENT_ID_2_2,
                 PROJECT_ID_2,
@@ -156,7 +155,7 @@ public class ClientHelper {
         );
     }
 
-    public static Client createClient3_p2(){
+    public static Client createClient3_p2() {
         return new Client(
                 CLIENT_ID_3_2,
                 PROJECT_ID_2,
@@ -173,7 +172,7 @@ public class ClientHelper {
         );
     }
 
-    public static Client createClient4_p2(){
+    public static Client createClient4_p2() {
         return new Client(
                 CLIENT_ID_4_2,
                 PROJECT_ID_2,
@@ -191,9 +190,7 @@ public class ClientHelper {
     }
 
 
-
-
-    public static Client createClient1_p3(){
+    public static Client createClient1_p3() {
         return new Client(
                 CLIENT_ID_1_3,
                 PROJECT_ID_3,
@@ -210,7 +207,7 @@ public class ClientHelper {
         );
     }
 
-    public static Client createClient2_p3(){
+    public static Client createClient2_p3() {
         return new Client(
                 CLIENT_ID_2_3,
                 PROJECT_ID_3,
@@ -227,7 +224,7 @@ public class ClientHelper {
         );
     }
 
-    public static Client createClient3_p3(){
+    public static Client createClient3_p3() {
         return new Client(
                 CLIENT_ID_3_3,
                 PROJECT_ID_3,
@@ -244,7 +241,7 @@ public class ClientHelper {
         );
     }
 
-    public static Client createClient4_p3(){
+    public static Client createClient4_p3() {
         return new Client(
                 CLIENT_ID_4_3,
                 PROJECT_ID_3,
@@ -260,8 +257,6 @@ public class ClientHelper {
                 ScriptId.empty()
         );
     }
-
-
 
 
     public static Optional<Client> createDisabledClient(ClientId clientId) {
@@ -281,7 +276,7 @@ public class ClientHelper {
         ));
     }
 
-    public static CreateClientUseCase.ClientDto createClientForCreateClientUseCase(){
+    public static CreateClientUseCase.ClientDto createClientForCreateClientUseCase() {
         return new CreateClientUseCase.ClientDto(
                 CLIENT_NAME_1_1,
                 PROJECT_ID_1,

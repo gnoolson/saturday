@@ -12,7 +12,7 @@ public class Output {
      *
      * */
     public Output(UUID outputSessionId, SendOutputGateway sendOutputGateway) {
-        delayedLaunch.schedule(()->{
+        delayedLaunch.schedule(() -> {
             sendOutputGateway.execute(outputSessionId, buffer.toString());
             buffer.setLength(0);
         }, 200L);
@@ -33,9 +33,9 @@ public class Output {
     }
 
     /*
-    *
-    *
-    * */
+     *
+     *
+     * */
     public interface SendOutputGateway {
         void execute(UUID outputSessionId, String text);
     }

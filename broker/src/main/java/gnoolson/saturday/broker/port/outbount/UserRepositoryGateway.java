@@ -4,7 +4,6 @@ import gnoolson.saturday.broker.model.User;
 import gnoolson.saturday.common.model.vo.AuthPassword;
 import gnoolson.saturday.common.model.vo.AuthUsername;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 

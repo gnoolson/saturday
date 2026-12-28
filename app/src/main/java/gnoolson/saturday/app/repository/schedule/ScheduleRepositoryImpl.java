@@ -8,6 +8,9 @@ import gnoolson.saturday.common.model.vo.ScheduleName;
 import gnoolson.saturday.schedule.model.entity.Schedule;
 import gnoolson.saturday.schedule.port.outbound.ScheduleRepositoryGateway;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -24,6 +27,7 @@ public class ScheduleRepositoryImpl implements ScheduleRepositoryGateway {
      *
      *
      * */
+    @Cacheable(value = "schedule_find_enabled")
     @Override
     public List<Schedule> findEnabled() {
         List<ScheduleEntity> entities = scheduleJPARepository.findEnabled();
@@ -51,7 +55,9 @@ public class ScheduleRepositoryImpl implements ScheduleRepositoryGateway {
         return byId.map(ScheduleMapper::toDomain);
     }
 
-
+    @Caching(evict = {
+            @CacheEvict(value = "schedule_find_enabled", allEntries = true),
+    })
     @Override
     public ScheduleId save(Schedule schedule) {
         ScheduleEntity entity = ScheduleMapper.toJPA(schedule);
@@ -59,7 +65,9 @@ public class ScheduleRepositoryImpl implements ScheduleRepositoryGateway {
         return ScheduleId.of(entity.getId());
     }
 
-
+    @Caching(evict = {
+            @CacheEvict(value = "schedule_find_enabled", allEntries = true),
+    })
     @Override
     public void delete(ScheduleId id) {
         scheduleJPARepository.deleteById(id.getValue());

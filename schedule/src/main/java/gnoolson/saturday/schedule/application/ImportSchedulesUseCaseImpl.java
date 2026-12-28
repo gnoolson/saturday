@@ -53,10 +53,11 @@ public class ImportSchedulesUseCaseImpl implements ImportSchedulesUseCase {
                 false
         );
 
+        scheduleRepositoryGateway.save(schedule);
+
         transactionStarter.doAfterTransactionCommit(() -> {
             eventBus.emit(new ScheduleUpdatedEvent(schedule.getId()));
         });
-        scheduleRepositoryGateway.save(schedule);
     }
 
     private void checkScript(ProjectId projectId, ScriptId scriptId) {

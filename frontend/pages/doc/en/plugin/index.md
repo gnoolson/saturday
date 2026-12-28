@@ -25,7 +25,7 @@ Create a Maven project and add the following dependencies.
     <dependency>
         <groupId>com.github.gnoolson</groupId>
         <artifactId>saturday-plugin-api</artifactId>
-        <version>2.1.1</version>
+        <version>5.0.0</version>
         <scope>provided</scope>
     </dependency>
 
@@ -46,7 +46,7 @@ Create a Maven project and add the following dependencies.
     <dependency>
         <groupId>com.github.gnoolson</groupId>
         <artifactId>luaj-utils</artifactId>
-        <version>3.2.0</version>
+        <version>3.3.0</version>
         <scope>provided</scope>
     </dependency>
 
@@ -59,9 +59,32 @@ Create a Maven project and add the following dependencies.
 
 </dependencies>
 
-
 <build>
     <finalName>my-cache-plugin</finalName>
+    
+    <plugins>
+    
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <version>3.5.0</version>
+    
+            <executions>
+                <execution>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>shade</goal>
+                    </goals>
+    
+                    <configuration>
+                        <createDependencyReducedPom>false</createDependencyReducedPom>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+
+</plugins>
+
 </build>
 ```
 
@@ -263,7 +286,7 @@ public class FunctionalityFactoryImpl implements FunctionalityFactory {
 public class LuaModuleFactoryImpl implements LuaModuleFactory {
 
     @Override
-    public LuaModule getInstance() {
+    public LuaModule getInstance(String scriptId, SafeLuaCallbackExecutor safeLuaCallbackExecutor) {
         return new MyCacheLuaModule();
     }
 
@@ -475,7 +498,7 @@ Contents of `info_en.html` (`info_uk.html` follows the same structure with Ukrai
                 <td th:text="${key}">Key</td>
             </tr>
             <tr th:if="${keys.isEmpty()}">
-                <td colspan="4" class="s-align-center">Nothing to display</td>
+                <td class="s-align-center">Nothing to display</td>
             </tr>
             </tbody>
         </table>

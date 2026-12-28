@@ -26,8 +26,8 @@ import gnoolson.saturday.lua_script_executor.Output;
 import gnoolson.saturday.lua_script_executor.lib.Functionality;
 import gnoolson.saturday.script.model.entity.Script;
 import gnoolson.saturday.script.model.exception.ScriptNotFoundException;
+import gnoolson.saturday.script.model.vo.ArgsField;
 import gnoolson.saturday.script.model.vo.Code;
-import gnoolson.saturday.script.model.vo.DefaultField;
 import gnoolson.saturday.script.model.vo.OutputResponse;
 import gnoolson.saturday.script.model.vo.OutputSessionId;
 import gnoolson.saturday.script.port.inbound.SendOutputUseCase;
@@ -53,7 +53,7 @@ public class DevImpl implements Dev {
     private final ScriptRepositoryGateway scriptRepositoryGateway;
     private final SendOutputUseCase sendOutputUseCase;
     private final Locker locker;
-    
+
     /*
      *
      *
@@ -90,7 +90,7 @@ public class DevImpl implements Dev {
 
             return executionTime;
         }
-        
+
     }
 
     /*
@@ -158,11 +158,11 @@ public class DevImpl implements Dev {
 
     private void setupArgs(ProjectId projectId, Collection<Functionality> functionalities, ScriptId scriptId, ArgsDto argsDto) {
         Map<String, Object> data = argsDto.getData();
-        data.put(DefaultField.SCRIPT_ID, scriptId.getValue().toString());
-        data.put(DefaultField.PROJECT_ID, projectId.getValue().toString());
+        data.put(ArgsField.SCRIPT_ID, scriptId.getValue().toString());
+        data.put(ArgsField.PROJECT_ID, projectId.getValue().toString());
 
-        if (!data.containsKey(DefaultField.SOURCE))
-            data.put(DefaultField.SOURCE, "DEV");
+        if (!data.containsKey(ArgsField.SOURCE))
+            data.put(ArgsField.SOURCE, "DEV");
 
         Args args = (Args) find(functionalities, gnoolson.saturday.internal_lua_libs.args.Id.VALUE);
         args.setup(argsDto.getData());

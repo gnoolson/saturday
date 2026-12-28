@@ -41,7 +41,7 @@ public class UpdateClientUseCaseImpl implements UpdateClientUseCase {
 
             if (client.isEnabled()) {
                 client.disable();
-                if(mqttClientManager.isConnected(client.getId()))
+                if (mqttClientManager.isConnected(client.getId()))
                     mqttClientManager.disconnect(client.getId());
             }
 

@@ -44,10 +44,10 @@ public class GetScriptsForExportUseCaseImpl implements GetScriptsForExportUseCas
     }
 
     /*
-    *
-    *
-    * */
-    private Base64 codeToBase64(Code code){
+     *
+     *
+     * */
+    private Base64 codeToBase64(Code code) {
         String s = java.util.Base64.getEncoder().encodeToString(code.getValue().getBytes(StandardCharsets.UTF_8));
         return Base64.of(s);
     }

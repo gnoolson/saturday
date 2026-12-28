@@ -16,7 +16,7 @@ import java.util.Optional;
 class ClientConnectedEventHandlerTest {
 
     @Test
-    void general(){
+    void general() {
         Client client = new Client(
                 ClientId.random(),
                 ProjectId.random(),

@@ -161,6 +161,17 @@ function setDebugLogLevel(scriptId, flag, successCallback, errorCallback) {
     });
 }
 
+function getScriptReferences(scriptId, successCallback, errorCallback) {
+    if (!errorCallback)
+        errorCallback = defaultErrorHandler;
+
+    axios.get("/api/script/" + scriptId + "/references").then((response) => {
+        successCallback(response.data);
+    }, (error) => {
+        errorCallback(error);
+    });
+}
+
 export default {
     getAll,
     enable,
@@ -175,5 +186,6 @@ export default {
     getLog,
     clearLog,
     isDebugLogLevelAvailable,
-    setDebugLogLevel
+    setDebugLogLevel,
+    getScriptReferences
 };

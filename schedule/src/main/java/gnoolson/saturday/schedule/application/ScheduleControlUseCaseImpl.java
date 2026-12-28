@@ -38,11 +38,11 @@ public class ScheduleControlUseCaseImpl implements ScheduleControlUseCase {
                 else
                     schedule.disabled();
 
+                scheduleRepositoryGateway.save(schedule);
+
                 transactionStarter.doAfterTransactionCommit(() -> {
                     eventBus.emit(new ScheduleUpdatedEvent(schedule.getId()));
                 });
-
-                scheduleRepositoryGateway.save(schedule);
             });
         }
     }

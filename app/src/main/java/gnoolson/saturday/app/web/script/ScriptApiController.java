@@ -11,10 +11,10 @@ import gnoolson.saturday.common.model.vo.ScriptId;
 import gnoolson.saturday.common.time.vo.TimeInMs;
 import gnoolson.saturday.dashboard.model.exception.NotAuthorized;
 import gnoolson.saturday.lua_script_executor.utils.LuaErrorUtil;
-import gnoolson.saturday.script.model.vo.OutputSessionId;
-import gnoolson.saturday.script.model.vo.OutputRequest;
 import gnoolson.saturday.script.model.exception.DevDataException;
 import gnoolson.saturday.script.model.vo.Code;
+import gnoolson.saturday.script.model.vo.OutputRequest;
+import gnoolson.saturday.script.model.vo.OutputSessionId;
 import gnoolson.saturday.script.port.inbound.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -57,6 +57,8 @@ public class ScriptApiController {
     private final IsDebugEnabledUseCase isDebugEnabledUseCase;
     private final OutputRequestTimeoutUseCase outputRequestTimeoutUseCase;
     private final RegistrationOutputRequestUseCase registrationOutputRequestUseCase;
+    private final GetScriptReferencesUseCase getScriptReferencesUseCase;
+
 
     /*
      *
@@ -67,6 +69,12 @@ public class ScriptApiController {
         RowsValidator.check(rows);
         Optional<String> textOpt = getLogTextUseCase.execute(ScriptId.of(id), PositiveNumber.of(rows));
         return textOpt.orElse(StringUtils.EMPTY);
+    }
+
+    @GetMapping(value = "/{id}/references")
+    public ScriptReferencesDto getScriptReferences(@PathVariable UUID id) {
+        GetScriptReferencesUseCase.ResultDto result = getScriptReferencesUseCase.execute(ScriptId.of(id));
+        return ScriptReferencesDto.of(result);
     }
 
     @PostMapping(value = "/{id}/log/clear")

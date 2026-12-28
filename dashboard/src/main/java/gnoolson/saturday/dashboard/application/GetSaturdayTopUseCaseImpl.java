@@ -4,10 +4,6 @@ import gnoolson.saturday.dashboard.model.vo.Html;
 import gnoolson.saturday.dashboard.port.inbound.GetSaturdayTopUseCase;
 import lombok.RequiredArgsConstructor;
 
-import java.io.File;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-
 @RequiredArgsConstructor
 public class GetSaturdayTopUseCaseImpl implements GetSaturdayTopUseCase {
 

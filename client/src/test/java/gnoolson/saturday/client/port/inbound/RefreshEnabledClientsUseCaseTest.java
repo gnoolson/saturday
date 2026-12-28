@@ -30,7 +30,7 @@ class RefreshEnabledClientsUseCaseTest extends GeneralTest {
         MQTTClientManager mqttClientManager = new MQTTClientManagerImpl(new CreateMQTTClientGateway() {
             @Override
             public MqttClient execute(Client client) {
-                MqttClient mqttClient =  new MqttClient() {
+                MqttClient mqttClient = new MqttClient() {
                     boolean connected;
 
                     @Override
@@ -77,7 +77,7 @@ class RefreshEnabledClientsUseCaseTest extends GeneralTest {
 
         ClientRepositoryGateway clientRepositoryGateway = Mockito.mock(ClientRepositoryGateway.class);
         List<Client> list = Arrays.asList(client1P1, client1P2, client1P3);
-        Mockito.when(clientRepositoryGateway.findEnabled()).thenReturn(list    );
+        Mockito.when(clientRepositoryGateway.findEnabled()).thenReturn(list);
 
         RefreshEnabledClientsUseCase refreshEnabledClientsUseCase = new RefreshEnabledClientsUseCaseImpl(clientRepositoryGateway, mqttClientManager);
         refreshEnabledClientsUseCase.execute();

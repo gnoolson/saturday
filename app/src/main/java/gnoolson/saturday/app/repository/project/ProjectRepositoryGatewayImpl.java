@@ -66,7 +66,12 @@ public class ProjectRepositoryGatewayImpl implements ProjectRepositoryGateway {
     }
 
 
-    @CacheEvict(value = {"dashboard_find_by_id", "client_find_by_id", "script_find_by_id"}, allEntries = true)
+    @CacheEvict(value = {"dashboard_find_by_id",
+            "client_find_by_id",
+            "script_find_by_id",
+            "client_find_enabled",
+            "schedule_find_enabled"
+    }, allEntries = true)
     @Override
     public void delete(ProjectId id) {
         projectJPARepository.deleteById(id.getValue());

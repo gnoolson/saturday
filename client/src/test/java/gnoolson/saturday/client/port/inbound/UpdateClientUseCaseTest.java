@@ -6,7 +6,6 @@ import gnoolson.saturday.client.application.MQTTClientManager;
 import gnoolson.saturday.client.application.UpdateClientUseCaseImpl;
 import gnoolson.saturday.client.model.entity.Client;
 import gnoolson.saturday.client.port.outbound.ClientRepositoryGateway;
-
 import gnoolson.saturday.common.model.vo.ClientName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatcher;
@@ -18,7 +17,7 @@ import java.util.Optional;
 class UpdateClientUseCaseTest extends GeneralTest {
 
     @Test
-    void general(){
+    void general() {
         ClientName clientName = ClientName.random();
         UpdateClientUseCase.ClientDto client1 = ClientHelper.createClientForUpdateClientUseCase(clientName);
 

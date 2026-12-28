@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -15,5 +16,8 @@ public interface DashboardJPARepository extends CrudRepository<DashboardEntity, 
 
     @Query("from Dashboard d where d.access = 'ANONYMOUS'")
     Iterable<DashboardEntity> findAllWithAnonymousAccess();
+
+    @Query("from Dashboard d where d.script.id = :script_id")
+    List<DashboardEntity> findDashboardsByScriptHandler(@Param("script_id") UUID scriptId);
 
 }

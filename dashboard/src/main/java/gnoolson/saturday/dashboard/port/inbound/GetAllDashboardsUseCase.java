@@ -1,7 +1,6 @@
 package gnoolson.saturday.dashboard.port.inbound;
 
 import gnoolson.saturday.common.model.vo.*;
-import gnoolson.saturday.common.model.vo.Access;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 

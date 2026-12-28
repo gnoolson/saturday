@@ -8,7 +8,6 @@ import gnoolson.saturday.dashboard.port.inbound.GetDashboardsForExportUseCase;
 import gnoolson.saturday.dashboard.port.outbound.DashboardRepositoryGateway;
 import lombok.RequiredArgsConstructor;
 
-import javax.lang.model.type.ReferenceType;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Set;
@@ -46,10 +45,10 @@ public class GetDashboardsForExportUseCaseImpl implements GetDashboardsForExport
     }
 
     /*
-    *
-    *
-    * */
-    private Base64 htmlToBase64(Html html){
+     *
+     *
+     * */
+    private Base64 htmlToBase64(Html html) {
         String s = java.util.Base64.getEncoder().encodeToString(html.getValue().getBytes(StandardCharsets.UTF_8));
         return Base64.of(s);
     }

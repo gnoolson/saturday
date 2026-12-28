@@ -53,7 +53,7 @@ public class DashboardRepositoryGatewayImpl implements DashboardRepositoryGatewa
         return dashboardEntityOpt.map(DashboardMapper::toDomain);
     }
 
-    @CacheEvict(value = "dashboard_find_by_id", key = "#dashboard.id")
+    @CacheEvict(value = "dashboard_find_by_id", key = "#result")
     @Override
     public DashboardId save(Dashboard dashboard) {
         DashboardEntity dashboardEntity = DashboardMapper.toJPA(dashboard);
@@ -66,5 +66,6 @@ public class DashboardRepositoryGatewayImpl implements DashboardRepositoryGatewa
     public void delete(DashboardId id) {
         dashboardJPARepository.deleteById(id.getValue());
     }
+
 
 }

@@ -68,7 +68,7 @@ public class ClientImpl implements Client {
                             Payload.of(outgoingMessage.getPayload()),
                             outgoingMessage.getQos(),
                             outgoingMessage.isRetained()
-                            ));
+                    ));
         }
     }
 

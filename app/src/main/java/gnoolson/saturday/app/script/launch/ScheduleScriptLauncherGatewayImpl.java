@@ -17,7 +17,7 @@ import gnoolson.saturday.lua_script_executor.lib.Functionality;
 import gnoolson.saturday.schedule.port.outbound.ScheduleScriptLauncherGateway;
 import gnoolson.saturday.script.model.entity.Script;
 import gnoolson.saturday.script.model.exception.ScriptNotFoundException;
-import gnoolson.saturday.script.model.vo.DefaultField;
+import gnoolson.saturday.script.model.vo.ArgsField;
 import gnoolson.saturday.script.port.outbound.ScriptRepositoryGateway;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -76,10 +76,10 @@ public class ScheduleScriptLauncherGatewayImpl extends CommonScriptLauncher impl
 
             Args args = (Args) find(functionalities, gnoolson.saturday.internal_lua_libs.args.Id.VALUE);
             Map<String, Object> argsData = new HashMap<>();
-            argsData.put(DefaultField.SOURCE, "SCHEDULE");
-            argsData.put("scheduleId", scheduleId.getValue().toString());
-            argsData.put(DefaultField.SCRIPT_ID, scriptId.getValue().toString());
-            argsData.put(DefaultField.PROJECT_ID, script.getProjectId().getValue().toString());
+            argsData.put(ArgsField.SOURCE, "SCHEDULE");
+            argsData.put(ArgsField.SCHEDULE_ID, scheduleId.getValue().toString());
+            argsData.put(ArgsField.SCRIPT_ID, scriptId.getValue().toString());
+            argsData.put(ArgsField.PROJECT_ID, script.getProjectId().getValue().toString());
             args.setup(argsData);
 
             try {

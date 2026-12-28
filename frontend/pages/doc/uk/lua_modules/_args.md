@@ -4,15 +4,15 @@
 Кожен сценарій отримує базовий набір аргументів: ідентифікатор проєкту, ідентифікатор сценарію, джерело запуску та додаткові дані.
 
 Передати персональні аргументи можна в таких випадках:
-- запуск сценарію модулем [timer](/doc/lua_modules#timer);
+- запуск сценарію модулем [timer](/plugin/timer/doc), [event_bus](/plugin/event_bus/doc);
 - запуск сценарію з плагіну.
 
 ## Приклад
 
 ```lua
-Args.projectId    -- ідентифікатор проєкту (string)
-Args.scriptId     -- ідентифікатор сценарію (string)
-Args.source       -- джерело запуску сценарію (string)
+Args.projectId    -- Id проєкту (string)
+Args.scriptId     -- Id сценарію (string)
+Args.source       -- Джерело запуску сценарію (string)
 ```
 
 ### Панель запустила сценарій
@@ -58,8 +58,8 @@ Output.print(Args.projectId, Args.scriptId, Args.source, Args.scriptWasEnabled)
 --[[
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- Id проєкту (string)
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- Id сценарію (string)
-AUTOSTART                           -- Джерело запуску (string)
-true | false                        -- після увімкнення сценарія
+AUTOSTART,                           -- Джерело запуску (string)
+true | false                        -- Після увімкнення сценарію
 ]]
 ```
 
@@ -127,7 +127,7 @@ DEV                                 -- Джерело запуску (string). �
 ### Lua-бібліотека запустила сценарій (на прикладі Таймера)
 
 ```lua
-Output.print(Args.projectId, Args.scriptId, Args.source, Args.luaLib)
+Output.print(Args.projectId, Args.scriptId, Args.source, Args.luaLibId)
 --[[
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- Id проєкту (string)
 xxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx, -- Id сценарію (string)

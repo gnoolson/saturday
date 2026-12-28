@@ -112,7 +112,7 @@ public class ClientInternalService extends LuaTable implements InternalServiceLu
 
             boolean retained = false;
             LuaValue retainedArg = args.arg(4);
-            if(retainedArg.isboolean()){
+            if (retainedArg.isboolean()) {
                 retained = LuaArgUtils.getBooleanFromFunctionArgs(retainedArg, 4, "retained");
             }
 

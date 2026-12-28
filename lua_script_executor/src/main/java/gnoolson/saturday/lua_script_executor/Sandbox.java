@@ -53,7 +53,7 @@ public class Sandbox {
         this.mainChunk = this.globals.load(scriptData.getScript().getCode(), scriptData.getScript().getName());
     }
 
-    public boolean isValid(){
+    public boolean isValid() {
         return valid.get();
     }
 

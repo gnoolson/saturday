@@ -45,10 +45,11 @@ public class UpdateScheduleUseCaseImpl implements UpdateScheduleUseCase {
             schedule.update(scheduleDto.getName(), scheduleDto.getDescription(), scheduleDto.getCronExpression(), scheduleDto.getScriptId());
 
             transactionStarter.doIt(() -> {
+                scheduleRepositoryGateway.save(schedule);
+
                 transactionStarter.doAfterTransactionCommit(() -> {
                     eventBus.emit(new ScheduleUpdatedEvent(schedule.getId()));
                 });
-                scheduleRepositoryGateway.save(schedule);
             });
         }
     }
